@@ -47,11 +47,6 @@ msgstr "(chi)"
 msgid "[not set]"
 msgstr "[heb ei osod]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, zero {# copi} one {# copi} two {# gopi} few {# chopi} many {# chopi} other {# copi}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, zero {# wedi'i ddewis} one {# wedi'i ddewis} two {# wedi'u d
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, zero {+# nythog} one {+# nythog} two {+# nythog} few {+# nythog} many {+# nythog} other {+# nythog}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "Mae {app} {version} ar gael"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Caniatáu i unrhyw un chwilio am {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Caniatáu trefnu yn ôl"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Cyhoeddi hefyd i"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Copïwyd"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Wedi'i gopïo i'r clipfwrdd"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Copïau a gyhoeddwyd yno: {0}. Byddant yn aros oni bai eich bod yn eu dileu."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Copïau a gyhoeddwyd yno: {0}. Byddant yn aros oni bai eich bod yn eu di
 msgid "Copy"
 msgstr "Copïo"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Copïo'r ddolen"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Copïwch y ddolen hon a'i gludo i dudalen Apiau eich gweinydd Mochi i'w gosod."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Methu dileu'r copïau"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Methwyd llwytho'r ddogfen hon. Rhowch gynnig arni eto yn nes ymlaen."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Methu cadw'r cyfrifon"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Dileu colofn"
 msgid "Delete comment"
 msgstr "Dileu sylw"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Dileu copïau"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Dileu maes"
@@ -916,11 +899,6 @@ msgstr "Dileu opsiwn"
 msgid "Delete option {0}"
 msgstr "Dileu opsiwn {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Dileu'r copïau ar {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Dileu sianel"
@@ -936,11 +914,6 @@ msgstr "Dilëwch eich cyfrif ar yr hen weinydd"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Dilëwyd"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Dilëwyd {0} copi"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Methwyd ychwanegu cyfrif"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Methwyd creu ap"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Methwyd creu dolen"
 
@@ -1409,10 +1383,6 @@ msgstr "Manylion yr eitem"
 msgid "Just now"
 msgstr "Nawr"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Cadw"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Llwybrau byr bysellfwrdd"
@@ -1437,10 +1407,6 @@ msgstr "Llythrennau, rhifau, bylchau, cysylltnodau a slaesau yn unig"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Golau"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Dolen"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Heb ddod o hyd i ddefnyddwyr"
 msgid "No version"
 msgstr "Dim fersiwn"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Dim fersiynau"
 
@@ -1905,6 +1871,10 @@ msgstr "Rhowch gynnig arall arni."
 msgid "Please wait a moment and try again."
 msgstr "Arhoswch funud a rhowch gynnig arall arni."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Postio i ffrwd"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Postiadau"
@@ -1956,16 +1926,6 @@ msgstr "Priodweddau"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Cyhoeddus"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Cyhoeddi i"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Cyhoeddi i {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Anfon eto"
 msgid "Send email"
 msgstr "Anfon e-bost"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Anfon mewn sgwrs"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Gosodiadau"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Rhannu"
 
@@ -2696,7 +2662,7 @@ msgstr "Cynnydd llwytho i fyny"
 msgid "Upload version"
 msgstr "Llwytho’r fersiwn"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Llwythwch eich build cyntaf i fyny"
 
@@ -2736,7 +2702,7 @@ msgstr "Dilysu cyfeiriad e-bost"
 msgid "Version {0} uploaded"
 msgstr "Fersiwn {0} wedi'i lwytho i fyny"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Hanes fersiynau"
 

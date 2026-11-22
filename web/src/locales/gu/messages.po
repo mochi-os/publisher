@@ -47,11 +47,6 @@ msgstr "(તમે)"
 msgid "[not set]"
 msgstr "[સેટ નથી]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# નકલ} other {# નકલો}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# પસંદ કરેલ} other {# પસંદ ક�
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# નેસ્ટેડ} other {+# નેસ્ટેડ}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} ઉપલબ્ધ છે"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "કોઈપણને {entityLabel} શોધવાની મંજૂ�
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "આના દ્વારા સૉર્ટની મંજૂરી આપો"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "આ પર પણ પ્રકાશિત કરો"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "કૉપિ થયું"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ક્લિપબોર્ડ પર કૉપિ કર્યું"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "ત્યાં પ્રકાશિત નકલો: {0}. તમે કાઢી ન નાખો ત્યાં સુધી તે રહેશે."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "ત્યાં પ્રકાશિત નકલો: {0}. તમે �
 msgid "Copy"
 msgstr "કૉપિ કરો"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "લિંક કૉપિ કરો"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "આ લિંકને કૉપિ કરો અને ઇન્સ્ટૉલ કરવા માટે તમારા Mochi સર્વરના ઍપ્લિકેશનો પેજ પર પેસ્ટ કરો."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "નકલો કાઢી શકાઈ નહીં"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "આ દસ્તાવેજ લોડ કરી શક્યા નહીં. કૃપા કરીને પછીથી ફરી પ્રયાસ કરો."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "એકાઉન્ટ્સ સાચવી શકાયા નહીં"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "કૉલમ કાઢી નાખો"
 msgid "Delete comment"
 msgstr "ટિપ્પણી કાઢી નાખો"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "નકલો કાઢી નાખો"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "ફીલ્ડ કાઢી નાખો"
@@ -916,11 +899,6 @@ msgstr "વિકલ્પ કાઢી નાખો"
 msgid "Delete option {0}"
 msgstr "વિકલ્પ {0} કાઢી નાખો"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} પરની નકલો કાઢી નાખીએ?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "ટ્રેક કાઢી નાખો"
@@ -936,11 +914,6 @@ msgstr "જૂના સર્વર પર તમારું ખાતું �
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "કાઢી નાખ્યું"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} નકલો કાઢી નાખી"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "એકાઉન્ટ ઉમેરવામાં નિષ્ફળ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "ઍપ બનાવવામાં નિષ્ફળ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "લિંક બનાવવામાં નિષ્ફળ"
 
@@ -1409,10 +1383,6 @@ msgstr "આઇટમ વિગતો"
 msgid "Just now"
 msgstr "હમણાં જ"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "રાખો"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "કીબોર્ડ શૉર્ટકટ્સ"
@@ -1437,10 +1407,6 @@ msgstr "ફક્ત અક્ષરો, અંકો, જગ્યાઓ, હ�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "લાઇટ"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "લિંક"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "કોઈ યુઝર્સ મળ્યા નથી"
 msgid "No version"
 msgstr "કોઈ વર્ઝન નથી"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "કોઈ વર્ઝન્સ નથી"
 
@@ -1905,6 +1871,10 @@ msgstr "કૃપા કરીને ફરી પ્રયાસ કરો."
 msgid "Please wait a moment and try again."
 msgstr "કૃપા કરીને થોડી રાહ જુઓ અને ફરી પ્રયાસ કરો."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "ફીડ પર પોસ્ટ કરો"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "પોસ્ટ્સ"
@@ -1956,16 +1926,6 @@ msgstr "ગુણધર્મો"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "જાહેર"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "ક્યાં પ્રકાશિત કરવું"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} પર પ્રકાશિત કરો"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "ફરી મોકલો"
 msgid "Send email"
 msgstr "ઇમેઇલ મોકલો"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "ચેટમાં મોકલો"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "સેટિંગ્સ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "શેર કરો"
 
@@ -2696,7 +2662,7 @@ msgstr "અપલોડ પ્રગતિ"
 msgid "Upload version"
 msgstr "આવૃત્તિ અપલોડ કરો"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "તમારું પહેલું બિલ્ડ અપલોડ કરો"
 
@@ -2736,7 +2702,7 @@ msgstr "ઈમેઇલ સરનામું ચકાસો"
 msgid "Version {0} uploaded"
 msgstr "વર્ઝન {0} અપલોડ થયું"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "વર્ઝન ઇતિહાસ"
 

@@ -47,11 +47,6 @@ msgstr "(zu)"
 msgid "[not set]"
 msgstr "[ezarri gabe]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopia} other {# kopia}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# hautatuta} other {# hautatuta}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# habiaratu} other {+# habiaratu}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} eskuragarri dago"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Baimendu edonork {entityLabel} bilatzea"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Baimendu honela ordenatzea"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Argitaratu hemen ere"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Kopiatuta"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Arbelera kopiatu da"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Han argitaratutako kopiak: {0}. Bertan geratzen dira ezabatzen ez badituzu."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Han argitaratutako kopiak: {0}. Bertan geratzen dira ezabatzen ez baditu
 msgid "Copy"
 msgstr "Kopiatu"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Kopiatu esteka"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Kopiatu esteka hau eta itsatsi zure Mochi zerbitzariaren Aplikazioak orrian instalatzeko."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Ezin izan dira kopiak ezabatu"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Ezin izan da dokumentu hau kargatu. Saiatu berriro geroago."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Ezin izan dira kontuak gorde"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Ezabatu zutabea"
 msgid "Delete comment"
 msgstr "Ezabatu iruzkina"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Ezabatu kopiak"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Ezabatu eremua"
@@ -916,11 +899,6 @@ msgstr "Ezabatu aukera"
 msgid "Delete option {0}"
 msgstr "Ezabatu {0} aukera"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0}(e)ko kopiak ezabatu?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Ezabatu kanala"
@@ -936,11 +914,6 @@ msgstr "Ezabatu zure kontua zerbitzari zaharrean"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Ezabatuta"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} kopia ezabatu dira"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Ezin izan da kontua gehitu"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Ezin izan da aplikazioa sortu"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Ezin izan da esteka sortu"
 
@@ -1409,10 +1383,6 @@ msgstr "Elementuaren xehetasunak"
 msgid "Just now"
 msgstr "Oraintxe"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Mantendu"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Teklatuko lasterbideak"
@@ -1437,10 +1407,6 @@ msgstr "Letrak, zenbakiak, zuriuneak, marratxoak eta barrak soilik"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Argia"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Esteka"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Ez da erabiltzailerik aurkitu"
 msgid "No version"
 msgstr "Bertsiorik ez"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Bertsiorik ez"
 
@@ -1905,6 +1871,10 @@ msgstr "Saiatu berriro."
 msgid "Please wait a moment and try again."
 msgstr "Itxaron pixka bat eta saiatu berriro."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Argitaratu jario batean"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Argitalpenak"
@@ -1956,16 +1926,6 @@ msgstr "Propietateak"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Publikoa"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Argitaratu hemen"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Argitaratu {0}(e)n"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Bidali berriz"
 msgid "Send email"
 msgstr "Bidali emaila"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Bidali txat batean"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Ezarpenak"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Partekatu"
 
@@ -2696,7 +2662,7 @@ msgstr "Igoeraren aurrerapena"
 msgid "Upload version"
 msgstr "Igo bertsioa"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Igo zure lehen konpilazioa"
 
@@ -2736,7 +2702,7 @@ msgstr "Egiaztatu helbide elektronikoa"
 msgid "Version {0} uploaded"
 msgstr "{0} bertsioa igo da"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Bertsioen historia"
 

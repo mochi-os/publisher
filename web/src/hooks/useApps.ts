@@ -47,7 +47,6 @@ export const useUploadVersionMutation = () => {
       force,
       tracks,
       onProgress,
-      accounts,
     }: {
       appId: string
       file: File
@@ -55,17 +54,8 @@ export const useUploadVersionMutation = () => {
       force: boolean
       tracks?: string[]
       onProgress?: (event: TransferProgress) => void
-      accounts?: string[]
     }) =>
-      appsApi.uploadVersion(
-        appId,
-        file,
-        install,
-        force,
-        tracks,
-        onProgress,
-        accounts
-      ),
+      appsApi.uploadVersion(appId, file, install, force, tracks, onProgress),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: appKeys.all() })
     },

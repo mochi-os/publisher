@@ -47,11 +47,6 @@ msgstr "(ìwọ)"
 msgid "[not set]"
 msgstr "[kò sí]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {ẹ̀dà #} other {ẹ̀dà #}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# yan} other {# yan}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# nínú}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} wa"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Gba ẹnikẹ́ni láàyè láti wá {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Jẹ́ kí a tò nípa"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Tún tẹ̀jáde sí"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Ti dàkọ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "A ti ṣe àdàkọ sí clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Àwọn ẹ̀dà tí a tẹ̀jáde níbẹ̀: {0}. Wọn yóò wà níbẹ̀ àyàfi tí o bá pa wọ́n rẹ́."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Àwọn ẹ̀dà tí a tẹ̀jáde níbẹ̀: {0}. Wọn yóò wà níb�
 msgid "Copy"
 msgstr "Ṣe àdàkọ"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Ṣe àdàkọ ìjápọ̀"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Daakọ ọna asopọ yii ki o lẹẹmọ ọ si oju-iwe Awọn app ti olupin Mochi rẹ lati fi sori ẹrọ."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Kò ṣeé ṣe láti pa àwọn ẹ̀dà rẹ́"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Kò lè kó ìwé yìí. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Kò ṣeé ṣe láti fi àwọn àkáǹtì pamọ́"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Pa ọ̀wọ́n rẹ́"
 msgid "Delete comment"
 msgstr "Pa àlàyé rẹ́"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Pa àwọn ẹ̀dà rẹ́"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Pa pápá rẹ́"
@@ -916,11 +899,6 @@ msgstr "Pa àṣàyàn rẹ́"
 msgid "Delete option {0}"
 msgstr "Pa àṣàyàn {0} rẹ́"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Ṣé kí a pa àwọn ẹ̀dà tó wà lórí {0} rẹ́?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Pa ìkànnì rẹ́"
@@ -936,11 +914,6 @@ msgstr "Pa akonti rẹ rẹ lori olupin atijọ"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "A parẹ́"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "A ti pa ẹ̀dà {0} rẹ́"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Kò lè fi àkántì kún"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Kò lè dá app"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Kò lè dá ìjápọ̀"
 
@@ -1409,10 +1383,6 @@ msgstr "Àwọn àlàyé ohun"
 msgid "Just now"
 msgstr "Ní báyìí"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Tọ́jú"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Àwọn ọ̀nà kúkurú kọ́kọ́rọ́"
@@ -1437,10 +1407,6 @@ msgstr "Àwọn lẹ́tà, nọ́mbà, àyè, ìlà-àsopọ̀, àti ìlà-ìt�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Ìmọ́lẹ̀"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Ọna asopọ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "A kò rí olùlò kankan"
 msgid "No version"
 msgstr "Kò sí ẹ̀dà"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Kò sí àwọn ẹ̀dà"
 
@@ -1905,6 +1871,10 @@ msgstr "Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i."
 msgid "Please wait a moment and try again."
 msgstr "Jọ̀wọ́ dúró díẹ̀ kí o sì gbìyànjú lẹ́ẹ̀kansí."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Fi ránṣẹ́ sí feed kan"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Àwọn ìfìránṣẹ́"
@@ -1956,16 +1926,6 @@ msgstr "Àwọn àmì"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Gbangba"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Tẹ̀jáde sí"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Tẹ̀jáde sí {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Fi ránṣẹ́ lẹ́ẹ̀kan sí i"
 msgid "Send email"
 msgstr "Fi ímeèlì ránṣẹ́"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Fi ránṣẹ́ nínú chat"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Àwọn ìṣètò"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Pín"
 
@@ -2696,7 +2662,7 @@ msgstr "Ìlọsíwájú ìgbéjáde"
 msgid "Upload version"
 msgstr "Gbé ẹ̀dà sókè"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Gbé build àkọ́kọ́ rẹ jáde"
 
@@ -2736,7 +2702,7 @@ msgstr "Jẹ́rìí sí àdírẹ́sì email"
 msgid "Version {0} uploaded"
 msgstr "Ẹ̀dà {0} ti gbéjáde"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Ìtàn àwọn ẹ̀dà"
 

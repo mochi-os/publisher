@@ -47,11 +47,6 @@ msgstr "(anjeun)"
 msgid "[not set]"
 msgstr "[teu disetel]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# salinan} other {# salinan}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# dipilih} other {# dipilih}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# turunan}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} sadia"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Idinan saha waé néangan {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Idinkeun urutkeun ku"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Medalkeun ogé ka"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Disalin"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Disalin ka clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Salinan anu dipedalkeun di dinya: {0}. Éta bakal tetep aya iwal anjeun ngahapusna."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Salinan anu dipedalkeun di dinya: {0}. Éta bakal tetep aya iwal anjeun 
 msgid "Copy"
 msgstr "Salin"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Salin tautan"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Salin tautan ieu jeung témpélkeun dina halaman Aplikasi server Mochi anjeun pikeun masang."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Teu bisa ngahapus salinan"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Teu bisa ngamuat dokumén ieu. Mangga cobian deui engké."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Teu bisa nyimpen akun"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Hapus kolom"
 msgid "Delete comment"
 msgstr "Hapus koméntar"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Hapus salinan"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Hapus field"
@@ -916,11 +899,6 @@ msgstr "Hapus pilihan"
 msgid "Delete option {0}"
 msgstr "Hapus pilihan {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Hapus salinan di {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Hapus saluran"
@@ -936,11 +914,6 @@ msgstr "Hapus akun anjeun dina server lami"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Dipupus"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} salinan dihapus"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Gagal nambahkeun akun"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Gagal nyieun aplikasi"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Gagal nyieun tautan"
 
@@ -1409,10 +1383,6 @@ msgstr "Detil item"
 msgid "Just now"
 msgstr "Nembé"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Antepkeun"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Pintasan keyboard"
@@ -1437,10 +1407,6 @@ msgstr "Ngan hurup, angka, spasi, tanda hubung, jeung garis miring"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Caang"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Tumbu"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Teu manggih pamaké"
 msgid "No version"
 msgstr "Teu aya versi"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Teu aya versi"
 
@@ -1905,6 +1871,10 @@ msgstr "Mangga cobian deui."
 msgid "Please wait a moment and try again."
 msgstr "Mangga antosan sakedap teras cobian deui."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Kirim ka feed"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Pos"
@@ -1956,16 +1926,6 @@ msgstr "Sipat"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Publik"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Medalkeun ka"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Medalkeun ka {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Kirim deui"
 msgid "Send email"
 msgstr "Kirim email"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Kirim dina obrolan"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Setélan"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Bagikeun"
 
@@ -2696,7 +2662,7 @@ msgstr "Kamajuan unggah"
 msgid "Upload version"
 msgstr "Unggah vérsi"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Unggah build munggaran anjeun"
 
@@ -2736,7 +2702,7 @@ msgstr "Verifikasi alamat email"
 msgid "Version {0} uploaded"
 msgstr "Versi {0} geus diunggah"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Riwayat versi"
 

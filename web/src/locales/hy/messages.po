@@ -47,11 +47,6 @@ msgstr "(դուք)"
 msgid "[not set]"
 msgstr "[չի սահմանվել]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# պատճեն} other {# պատճեն}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# ընտրված} other {# ընտրված}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ներդրված} other {+# ներդրված}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version}-ը հասանելի է"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Թույլատրել բոլորին որոնել {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Թույլատրել տեսակավորել ըստ"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Հրապարակել նաև"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Պատճենվեց"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Պատճենվեց սեղմատախտակին"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Այնտեղ հրապարակված պատճեններ՝ {0}։ Դրանք կմնան, եթե չջնջեք։"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Այնտեղ հրապարակված պատճեններ՝ {0}։ Դրան�
 msgid "Copy"
 msgstr "Պատճենել"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Պատճենել հղումը"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Պատճենեք այս հղումը և տեղադրեք այն ձեր Mochi սերվերի Հավելվածներ էջում տեղադրելու համար։"
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Չհաջողվեց ջնջել պատճենները"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Չհաջողվեց բեռնել այս փաստաթուղթը։ Խնդրում ենք փորձել ավելի ուշ։"
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Չհաջողվեց պահպանել հաշիվները"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Ջնջել սյունակը"
 msgid "Delete comment"
 msgstr "Ջնջել մեկնաբանությունը"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Ջնջել պատճենները"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Ջնջել դաշտը"
@@ -916,11 +899,6 @@ msgstr "Ջնջել տարբերակը"
 msgid "Delete option {0}"
 msgstr "Ջնջել {0} տարբերակը"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Ջնջե՞լ պատճենները {0}-ում"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Ջնջել ալիքը"
@@ -936,11 +914,6 @@ msgstr "Ջնջեք ձեր հաշիվը հին սերվերում"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Ջնջվել է"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Ջնջվեց {0} պատճեն"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Չհաջողվեց ավելացնել հաշիվը"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Չհաջողվեց ստեղծել հավելվածը"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Չհաջողվեց ստեղծել հղումը"
 
@@ -1409,10 +1383,6 @@ msgstr "Տարրի մանրամասներ"
 msgid "Just now"
 msgstr "Հենց հիմա"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Պահել"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Ստեղնաշարի դյուրանցումներ"
@@ -1437,10 +1407,6 @@ msgstr "Միայն տառեր, թվեր, բացատներ, գծիկներ և շ�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Լուսավոր"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Հղում"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Օգտատերեր չեն գտնվել"
 msgid "No version"
 msgstr "Տարբերակ չկա"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Տարբերակներ չկան"
 
@@ -1905,6 +1871,10 @@ msgstr "Խնդրում ենք կրկին փորձել։"
 msgid "Please wait a moment and try again."
 msgstr "Խնդրում ենք մի փոքր սպասել և նորից փորձել։"
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Հրապարակել հոսքում"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Գրառումներ"
@@ -1956,16 +1926,6 @@ msgstr "Հատկություններ"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Հանրային"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Որտեղ հրապարակել"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Հրապարակել {0}-ում"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Ուղարկել կրկին"
 msgid "Send email"
 msgstr "Ուղարկել էլ. փոստ"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Ուղարկել զրույցում"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Կարգավորումներ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Կիսվել"
 
@@ -2696,7 +2662,7 @@ msgstr "Վերբեռնման ընթացքը"
 msgid "Upload version"
 msgstr "Վերբեռնել տարբերակը"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Վերբեռնեք ձեր առաջին բիլդը"
 
@@ -2736,7 +2702,7 @@ msgstr "Ստուգել էլ. փոստի հասցեն"
 msgid "Version {0} uploaded"
 msgstr "Տարբերակ {0}-ը վերբեռնված է"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Տարբերակների պատմություն"
 

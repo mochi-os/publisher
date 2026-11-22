@@ -47,11 +47,6 @@ msgstr "(te)"
 msgid "[not set]"
 msgstr "[nincs beállítva]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# másolat} other {# másolat}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# kiválasztva} other {# kiválasztva}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# beágyazott} other {+# beágyazott}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} elérhető"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Bárki rákereshessen erre: {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Rendezési lehetőség engedélyezése"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Közzététel ide is"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Másolva"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "A vágólapra másolva"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Ott közzétett másolatok: {0}. Megmaradnak, hacsak nem törli őket."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Ott közzétett másolatok: {0}. Megmaradnak, hacsak nem törli őket."
 msgid "Copy"
 msgstr "Másolás"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Hivatkozás másolása"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Másold ezt a linket, és illeszd be a Mochi-szervered Alkalmazások oldalára a telepítéshez."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Nem sikerült törölni a másolatokat"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Nem sikerült betölteni ezt a dokumentumot. Kérjük, próbáld meg később."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Nem sikerült menteni a fiókokat"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Oszlop törlése"
 msgid "Delete comment"
 msgstr "Megjegyzés törlése"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Másolatok törlése"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Mező törlése"
@@ -916,11 +899,6 @@ msgstr "Beállítás törlése"
 msgid "Delete option {0}"
 msgstr "{0} beállítás törlése"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Törli a másolatokat innen: {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Csatorna törlése"
@@ -936,11 +914,6 @@ msgstr "Törölje fiókját a régi szerveren"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Törölve"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} másolat törölve"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Nem sikerült hozzáadni a fiókot"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Nem sikerült létrehozni az alkalmazást"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Nem sikerült létrehozni a hivatkozást"
 
@@ -1409,10 +1383,6 @@ msgstr "Elem részletei"
 msgid "Just now"
 msgstr "Épp most"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Megtartás"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Billentyűparancsok"
@@ -1437,10 +1407,6 @@ msgstr "Csak betűk, számok, szóközök, kötőjelek és perjelek"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Világos"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Hivatkozás"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Nem találhatók felhasználók"
 msgid "No version"
 msgstr "Nincs verzió"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Nincsenek verziók"
 
@@ -1905,6 +1871,10 @@ msgstr "Próbálja újra."
 msgid "Please wait a moment and try again."
 msgstr "Kérjük, várjon egy kicsit, majd próbálja újra."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Közzététel hírcsatornában"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Bejegyzések"
@@ -1956,16 +1926,6 @@ msgstr "Tulajdonságok"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Nyilvános"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Közzététel ide"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Közzététel ide: {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Újraküldés"
 msgid "Send email"
 msgstr "E-mail küldése"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Küldés csevegésben"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Beállítások"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Megosztás"
 
@@ -2696,7 +2662,7 @@ msgstr "Feltöltés folyamata"
 msgid "Upload version"
 msgstr "Verzió feltöltése"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Töltsd fel az első buildedet"
 
@@ -2736,7 +2702,7 @@ msgstr "E-mail-cím ellenőrzése"
 msgid "Version {0} uploaded"
 msgstr "A(z) {0} verzió feltöltve"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Verzióelőzmények"
 

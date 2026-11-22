@@ -47,11 +47,6 @@ msgstr "(wena)"
 msgid "[not set]"
 msgstr "[akusethiwe]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {ikhophi engu-#} other {amakhophi angu-#}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# kukhethiwe} other {# kukhethiwe}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# elifakiwe} other {+# afakiwe}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "I-{app} {version} iyatholakala"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Vumela noma ubani ukusesha {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Vumela ukuhlunga nge"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Shicilela futhi ku"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Kukopishiwe"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Kukopishelwe kwi-clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Amakhophi ashicilelwe lapho: {0}. Azohlala khona ngaphandle uma uwasusa."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Amakhophi ashicilelwe lapho: {0}. Azohlala khona ngaphandle uma uwasusa.
 msgid "Copy"
 msgstr "Kopisha"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Kopisha isixhumanisi"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Kopisha lesi sixhumanisi futhi usinamathisele kukhasi Lwama-app leseva yakho ye-Mochi ukuze ukufake."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Akukwazekanga ukususa amakhophi"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Akukwazanga ukulayisha le dokhumenti. Sicela uzame futhi kamuva."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Akukwazekanga ukulondoloza ama-akhawunti"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Susa ikholomu"
 msgid "Delete comment"
 msgstr "Susa umbono"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Susa amakhophi"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Susa inkambu"
@@ -916,11 +899,6 @@ msgstr "Susa inketho"
 msgid "Delete option {0}"
 msgstr "Susa inketho {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Susa amakhophi ku-{0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Susa isiteshi"
@@ -936,11 +914,6 @@ msgstr "Susa i-akhawunti yakho eservereni endala"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Kususiwe"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Kususwe amakhophi angu-{0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Kuhlulekile ukungeza i-akhawunti"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Kuhlulekile ukudala uhlelo"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Kuhlulekile ukudala isixhumanisi"
 
@@ -1409,10 +1383,6 @@ msgstr "Imininingwane yento"
 msgid "Just now"
 msgstr "Manje nje"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Gcina"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Izinqamuleli zekhibhodi"
@@ -1437,10 +1407,6 @@ msgstr "Izinhlamvu, izinombolo, izikhala, ohayifeni namaslashi kuphela"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Okukhanyayo"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Isixhumanisi"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Abakho abasebenzisi abatholakele"
 msgid "No version"
 msgstr "Akukho inguqulo"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Aziyikho izinguqulo"
 
@@ -1905,6 +1871,10 @@ msgstr "Sicela uzame futhi."
 msgid "Please wait a moment and try again."
 msgstr "Sicela ulinde isikhashana bese uzama futhi."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Thumela kufidi"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Okuthunyelwe"
@@ -1956,16 +1926,6 @@ msgstr "Izici"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Emphakathini"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Shicilela ku"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Shicilela ku-{0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Thumela futhi"
 msgid "Send email"
 msgstr "Thumela i-imeyili"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Thumela engxoxweni"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Izilungiselelo"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Yabelana"
 
@@ -2696,7 +2662,7 @@ msgstr "Inqubekela phambili yokulayisha"
 msgid "Upload version"
 msgstr "Layisha inguqulo"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Layisha i-build yakho yokuqala"
 
@@ -2736,7 +2702,7 @@ msgstr "Qinisekisa ikheli le-imeyili"
 msgid "Version {0} uploaded"
 msgstr "Inguqulo {0} ilayishiwe"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Umlando wezinguqulo"
 

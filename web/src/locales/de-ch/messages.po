@@ -47,11 +47,6 @@ msgstr ""
 msgid "[not set]"
 msgstr ""
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr ""
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -74,6 +69,10 @@ msgstr ""
 #. placeholder {0}: countDeepChildren(object.id)
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
+msgstr ""
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
 msgstr ""
 
 #: ../../../lib/web/src/lib/locale-format.ts
@@ -262,10 +261,6 @@ msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
-msgstr ""
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
 msgstr ""
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
@@ -721,13 +716,9 @@ msgid "Copied"
 msgstr ""
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
-msgstr ""
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
 msgstr ""
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,20 +732,16 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr ""
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Kopiere diesen Link und füge ihn zur Installation in die Apps-Seite deines Mochi-Servers ein."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr ""
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
-msgstr ""
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
 msgstr ""
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
@@ -888,10 +875,6 @@ msgstr ""
 msgid "Delete comment"
 msgstr ""
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr ""
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr ""
@@ -916,11 +899,6 @@ msgstr ""
 msgid "Delete option {0}"
 msgstr ""
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr ""
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr ""
@@ -935,11 +913,6 @@ msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
-msgstr ""
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
 msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr ""
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr ""
 
@@ -1409,10 +1383,6 @@ msgstr ""
 msgid "Just now"
 msgstr ""
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr ""
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr ""
@@ -1436,10 +1406,6 @@ msgstr ""
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
-msgstr ""
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
 msgstr ""
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
@@ -1721,7 +1687,7 @@ msgstr ""
 msgid "No version"
 msgstr ""
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr ""
 
@@ -1905,6 +1871,10 @@ msgstr ""
 msgid "Please wait a moment and try again."
 msgstr ""
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr ""
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr ""
@@ -1955,16 +1925,6 @@ msgstr ""
 #: src/routes/_authenticated/app/$appId.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
-msgstr ""
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr ""
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
 msgstr ""
 
 #: src/features/apps/index.tsx
@@ -2291,6 +2251,10 @@ msgstr ""
 msgid "Send email"
 msgstr ""
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr ""
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr ""
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr ""
 
@@ -2696,7 +2662,7 @@ msgstr ""
 msgid "Upload version"
 msgstr ""
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr ""
 
@@ -2736,7 +2702,7 @@ msgstr ""
 msgid "Version {0} uploaded"
 msgstr ""
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr ""
 

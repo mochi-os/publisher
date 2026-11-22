@@ -47,11 +47,6 @@ msgstr "(tu)"
 msgid "[not set]"
 msgstr "[no definit]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# còpia} many {# de còpies} other {# còpies}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# seleccionat} other {# seleccionats}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# imbricat} other {+# imbricats}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} està disponible"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Permet que qualsevol persona cerqui {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Permet ordenar per"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Publica també a"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Copiat"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Copiat al porta-retalls"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Còpies publicades allà: {0}. Es mantenen tret que les suprimeixis."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Còpies publicades allà: {0}. Es mantenen tret que les suprimeixis."
 msgid "Copy"
 msgstr "Copia"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Copia l'enllaç"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Copia aquest enllaç i enganxa'l a la pàgina d'Aplicacions del teu servidor Mochi per instal·lar-la."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "No s'han pogut suprimir les còpies"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "No s'ha pogut carregar aquest document. Torna-ho a provar més tard."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "No s'han pogut desar els comptes"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Suprimeix la columna"
 msgid "Delete comment"
 msgstr "Suprimeix el comentari"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Suprimeix les còpies"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Suprimeix el camp"
@@ -916,11 +899,6 @@ msgstr "Suprimeix l'opció"
 msgid "Delete option {0}"
 msgstr "Suprimeix l'opció {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Vols suprimir les còpies a {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Suprimeix el canal"
@@ -936,11 +914,6 @@ msgstr "Suprimiu el compte a l'antic servidor"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Suprimit"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "S'han suprimit {0} còpies"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "No s'ha pogut afegir el compte"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "No s'ha pogut crear l'aplicació"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "No s'ha pogut crear l'enllaç"
 
@@ -1409,10 +1383,6 @@ msgstr "Detalls de l'element"
 msgid "Just now"
 msgstr "Ara mateix"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Conserva"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Dreceres de teclat"
@@ -1437,10 +1407,6 @@ msgstr "Només lletres, números, espais, guions i barres"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Clar"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Enllaç"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "No s'ha trobat cap usuari"
 msgid "No version"
 msgstr "Sense versió"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Sense versions"
 
@@ -1905,6 +1871,10 @@ msgstr "Torna-ho a provar."
 msgid "Please wait a moment and try again."
 msgstr "Espereu un moment i torneu-ho a provar."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Publica en un canal"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Publicacions"
@@ -1956,16 +1926,6 @@ msgstr "Propietats"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Públic"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Publica a"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Publica a {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Torna a enviar"
 msgid "Send email"
 msgstr "Envia el correu"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Envia en un xat"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Configuració"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Comparteix"
 
@@ -2696,7 +2662,7 @@ msgstr "Progrés de la pujada"
 msgid "Upload version"
 msgstr "Puja la versió"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Puja la teva primera compilació"
 
@@ -2736,7 +2702,7 @@ msgstr "Verifica l'adreça de correu electrònic"
 msgid "Version {0} uploaded"
 msgstr "S'ha pujat la versió {0}"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Historial de versions"
 

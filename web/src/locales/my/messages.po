@@ -47,11 +47,6 @@ msgstr "(သင်)"
 msgid "[not set]"
 msgstr "[မသတ်မှတ်ရသေး]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {မိတ္တူ #ခု} other {မိတ္တူ #ခု}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, other {# ရွေးထား}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# ခု အတွင်း}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} ရရှိနိုင်ပါပြီ"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "{entityLabel} ကို မည်သူမဆို ရှာဖွေ�
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "စီစဉ်ခွင့်ပြုသည်"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "ထပ်မံ ထုတ်ဝေရန် နေရာ"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "ကူးယူပြီးပါပြီ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ကလစ်ဘုတ်သို့ ကူးပြီး"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "ထိုနေရာတွင် ထုတ်ဝေထားသော မိတ္တူများ- {0}။ သင် မဖျက်မချင်း ၎င်းတို့ ကျန်ရှိနေမည်။"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "ထိုနေရာတွင် ထုတ်ဝေထားသော �
 msgid "Copy"
 msgstr "ကူးမည်"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "လင့်ခ် ကူးမည်"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "ဤလင့်ခ်ကို ကူးယူပြီး ထည့်သွင်းရန် သင်၏ Mochi ဆာဗာ၏ Apps စာမျက်နှာတွင် ပွားကပ်ပါ။"
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "မိတ္တူများကို ဖျက်၍ မရပါ"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "ဤစာရွက်စာတမ်းကို ဖွင့်၍ မရပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။"
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "အကောင့်များကို သိမ်းဆည်း၍ မရပါ"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "ကော်လံ ဖျက်မည်"
 msgid "Delete comment"
 msgstr "မှတ်ချက် ဖျက်မည်"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "မိတ္တူများ ဖျက်မည်"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "အကွက် ဖျက်မည်"
@@ -916,11 +899,6 @@ msgstr "ရွေးချယ်စရာ ဖျက်မည်"
 msgid "Delete option {0}"
 msgstr "ရွေးချယ်စရာ {0} ဖျက်မည်"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} ရှိ မိတ္တူများကို ဖျက်မလား?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "ချန်နယ် ဖျက်မည်"
@@ -936,11 +914,6 @@ msgstr "ဟောင်းသောဆာဗာမှ သင်၏အကော�
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "ဖျက်ခဲ့သည်"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "မိတ္တူ {0} ခု ဖျက်ပြီး"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "အကောင့် ထည့်၍ မရပါ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "အက်ပ် ဖန်တီး၍ မရပါ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "လင့် ဖန်တီး၍ မရပါ"
 
@@ -1409,10 +1383,6 @@ msgstr "ပစ္စည်း အသေးစိတ်"
 msgid "Just now"
 msgstr "အခုပဲ"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "ထားမည်"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "ကီးဘုတ် ဖြတ်လမ်းများ"
@@ -1437,10 +1407,6 @@ msgstr "စာလုံး၊ ဂဏန်း၊ နေရာလွတ်၊ တ
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "အလင်း"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "လင့်ခ်"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "သုံးစွဲသူများ မတွေ့ပါ"
 msgid "No version"
 msgstr "ဗားရှင်း မရှိ"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "ဗားရှင်းများ မရှိ"
 
@@ -1905,6 +1871,10 @@ msgstr "ကျေးဇူးပြု၍ ထပ်ကြိုးစားပ�
 msgid "Please wait a moment and try again."
 msgstr "ကျေးဇူးပြု၍ ခဏစောင့်ပြီး ထပ်စမ်းကြည့်ပါ။"
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "ဖိဒ်သို့ ပို့စ်တင်ရန်"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "ပို့စ်များ"
@@ -1956,16 +1926,6 @@ msgstr "ဂုဏ်သတ္တိများ"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "အများသုံး"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "ထုတ်ဝေရန် နေရာ"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} သို့ ထုတ်ဝေမည်"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "ထပ်ပို့ပါ"
 msgid "Send email"
 msgstr "အီးမေးလ်ပို့ရန်"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "ချတ်တွင် ပို့ရန်"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "ဆက်တင်များ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "မျှဝေရန်"
 
@@ -2696,7 +2662,7 @@ msgstr "အပ်လုဒ်တိုးတက်မှု"
 msgid "Upload version"
 msgstr "ဗားရှင်း တင်ပါ"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "သင်၏ ပထမဆုံး တည်ဆောက်မှု ကို အပ်လုဒ် လုပ်ပါ"
 
@@ -2736,7 +2702,7 @@ msgstr "အီးမေးလ် လိပ်စာ အတည်ပြုမည�
 msgid "Version {0} uploaded"
 msgstr "ဗားရှင်း {0} upload လုပ်ပြီးပါပြီ"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "ဗားရှင်း မှတ်တမ်း"
 

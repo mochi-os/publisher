@@ -47,11 +47,6 @@ msgstr "(tusa)"
 msgid "[not set]"
 msgstr "[gan socrú]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# chóip} two {# chóip} few {# chóip} many {# gcóip} other {# cóip}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# roghnaithe} two {# roghnaithe} few {# roghnaithe} man
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# neadaithe} two {+# neadaithe} few {+# neadaithe} many {+# neadaithe} other {+# neadaithe}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "Tá {app} {version} ar fáil"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Ceadaigh d'aon duine {entityLabel} a chuardach"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Ceadaigh sórtáil de réir"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Foilsigh freisin chuig"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Cóipeáilte"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Cóipeáilte chuig an ngearrthaisce"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Cóipeanna a foilsíodh ansin: {0}. Fanann siad mura scriosann tú iad."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Cóipeanna a foilsíodh ansin: {0}. Fanann siad mura scriosann tú iad."
 msgid "Copy"
 msgstr "Cóipeáil"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Cóipeáil an nasc"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Cóipeáil an nasc seo agus greamaigh é ar leathanach Aipeanna do fhreastalaí Mochi chun é a shuiteáil."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Níorbh fhéidir na cóipeanna a scriosadh"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Níorbh fhéidir an cháipéis seo a luchtú. Bain triail eile as ar ball."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Níorbh fhéidir na cuntais a shábháil"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Scrios colún"
 msgid "Delete comment"
 msgstr "Scrios nóta tráchta"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Scrios cóipeanna"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Scrios réimse"
@@ -916,11 +899,6 @@ msgstr "Scrios rogha"
 msgid "Delete option {0}"
 msgstr "Scrios rogha {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Scrios na cóipeanna ar {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Scrios cainéal"
@@ -936,11 +914,6 @@ msgstr "Scrios do chuntas ar an sean-fhreastalaí"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Scriosta"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Cóipeanna scriosta: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Theip ar chuntas a chur leis"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Theip ar aip a chruthú"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Theip ar nasc a chruthú"
 
@@ -1409,10 +1383,6 @@ msgstr "Sonraí na míre"
 msgid "Just now"
 msgstr "Anois beag"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Coinnigh"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Aicearraí méarchláir"
@@ -1437,10 +1407,6 @@ msgstr "Litreacha, uimhreacha, spásanna, fleiscíní agus slaiseanna amháin"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Geal"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Nasc"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Níor aimsíodh aon úsáideoir"
 msgid "No version"
 msgstr "Gan leagan"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Níl aon leagan"
 
@@ -1905,6 +1871,10 @@ msgstr "Bain triail eile as."
 msgid "Please wait a moment and try again."
 msgstr "Fan nóiméad agus bain triail eile as, le do thoil."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Postáil chuig fotha"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Postálacha"
@@ -1956,16 +1926,6 @@ msgstr "Airíonna"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Poiblí"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Foilsigh chuig"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Foilsigh chuig {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Seol arís"
 msgid "Send email"
 msgstr "Seol ríomhphost"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Seol i gcomhrá"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Socruithe"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Comhroinn"
 
@@ -2696,7 +2662,7 @@ msgstr "Dul chun cinn an uaslódála"
 msgid "Upload version"
 msgstr "Uaslódáil leagan"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Uaslódáil do chéad tógáil"
 
@@ -2736,7 +2702,7 @@ msgstr "Fíoraigh seoladh ríomhphoist"
 msgid "Version {0} uploaded"
 msgstr "Uaslódáladh leagan {0}"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Stair na leaganacha"
 

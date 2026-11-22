@@ -47,11 +47,6 @@ msgstr "(ви)"
 msgid "[not set]"
 msgstr "[није постављено]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# копија} few {# копије} other {# копија}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# изабрано} few {# изабрана} other {# �
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# угнежден} few {+# угнеждена} many {+# угнеждених} other {+# угнеждених}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} је доступан"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Дозволи свима да траже {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Дозволи сортирање по"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Објави и на"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Копирано"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Копирано у привремену меморију"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Копија објављених тамо: {0}. Остају тамо ако их не обришете."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Копија објављених тамо: {0}. Остају тамо �
 msgid "Copy"
 msgstr "Копирај"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Копирај везу"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Копирајте ову везу и налепите је на страницу Апликације вашег Mochi сервера да бисте је инсталирали."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Није могуће обрисати копије"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Није могуће учитати овај документ. Покушајте поново касније."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Није могуће сачувати налоге"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Обриши колону"
 msgid "Delete comment"
 msgstr "Обриши коментар"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Обриши копије"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Обриши поље"
@@ -916,11 +899,6 @@ msgstr "Обриши опцију"
 msgid "Delete option {0}"
 msgstr "Обриши опцију {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Обрисати копије на {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Обриши канал"
@@ -936,11 +914,6 @@ msgstr "Обришите свој налог на старом серверу"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Обрисано"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Обрисано копија: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Додавање налога није успело"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Креирање апликације није успело"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Креирање везе није успело"
 
@@ -1409,10 +1383,6 @@ msgstr "Детаљи ставке"
 msgid "Just now"
 msgstr "Управо сада"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Задржи"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Пречице на тастатури"
@@ -1437,10 +1407,6 @@ msgstr "Само слова, бројеви, размаци, цртице и к�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Светло"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Веза"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Нема пронађених корисника"
 msgid "No version"
 msgstr "Без верзије"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Нема верзија"
 
@@ -1905,6 +1871,10 @@ msgstr "Покушајте поново."
 msgid "Please wait a moment and try again."
 msgstr "Сачекајте тренутак и покушајте поново."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Постави у фид"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Постови"
@@ -1956,16 +1926,6 @@ msgstr "Својства"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Јавно"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Објављуј на"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Објављуј на {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Пошаљи поново"
 msgid "Send email"
 msgstr "Пошаљи имејл"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Пошаљи у чету"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Подешавања"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Подели"
 
@@ -2696,7 +2662,7 @@ msgstr "Напредак отпремања"
 msgid "Upload version"
 msgstr "Отпреми верзију"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Отпремите свој први билд"
 
@@ -2736,7 +2702,7 @@ msgstr "Верификуј адресу е-поште"
 msgid "Version {0} uploaded"
 msgstr "Верзија {0} је отпремљена"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Историја верзија"
 

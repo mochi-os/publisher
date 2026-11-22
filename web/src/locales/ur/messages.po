@@ -47,11 +47,6 @@ msgstr "(آپ)"
 msgid "[not set]"
 msgstr "[سیٹ نہیں]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# کاپی} other {# کاپیاں}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# منتخب} other {# منتخب}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ذیلی} other {+# ذیلی}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} دستیاب ہے"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "کسی کو بھی {entityLabel} تلاش کرنے کی اجازت دی�
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "ترتیب کی اجازت دیں"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "یہاں بھی شائع کریں"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "کاپی ہو گیا"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "کلپ بورڈ پر کاپی ہو گیا"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "وہاں شائع شدہ کاپیاں: {0}۔ جب تک آپ انہیں حذف نہ کریں، وہ وہیں رہیں گی۔"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "وہاں شائع شدہ کاپیاں: {0}۔ جب تک آپ انہیں �
 msgid "Copy"
 msgstr "کاپی کریں"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "لنک کاپی کریں"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "اس لنک کو کاپی کریں اور انسٹال کرنے کے لیے اپنے Mochi سرور کی ایپس پیج پر پیسٹ کریں۔"
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "کاپیاں حذف نہیں ہو سکیں"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "یہ دستاویز لوڈ نہیں ہو سکی۔ براہ کرم بعد میں دوبارہ کوشش کریں۔"
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "اکاؤنٹس محفوظ نہیں ہو سکے"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "کالم حذف کریں"
 msgid "Delete comment"
 msgstr "تبصرہ حذف کریں"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "کاپیاں حذف کریں"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "فیلڈ حذف کریں"
@@ -916,11 +899,6 @@ msgstr "آپشن حذف کریں"
 msgid "Delete option {0}"
 msgstr "آپشن {0} حذف کریں"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} پر کاپیاں حذف کریں؟"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "ٹریک حذف کریں"
@@ -936,11 +914,6 @@ msgstr "پرانے سرور پر اپنا اکاؤنٹ حذف کریں"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "حذف ہوا"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} کاپیاں حذف کر دی گئیں"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "اکاؤنٹ شامل کرنے میں ناکامی"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "ایپ بنانے میں ناکامی"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "لنک بنانے میں ناکامی"
 
@@ -1409,10 +1383,6 @@ msgstr "آئٹم کی تفصیلات"
 msgid "Just now"
 msgstr "ابھی ابھی"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "رکھیں"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "کی بورڈ شارٹ کٹس"
@@ -1437,10 +1407,6 @@ msgstr "صرف حروف، اعداد، خالی جگہیں، ڈیش اور سل�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "لائٹ"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "لنک"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "کوئی صارفین نہیں ملے"
 msgid "No version"
 msgstr "کوئی ورژن نہیں"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "کوئی ورژنز نہیں"
 
@@ -1905,6 +1871,10 @@ msgstr "براہ کرم دوبارہ کوشش کریں۔"
 msgid "Please wait a moment and try again."
 msgstr "براہ کرم کچھ دیر انتظار کریں اور دوبارہ کوشش کریں۔"
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "فیڈ پر پوسٹ کریں"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "پوسٹس"
@@ -1956,16 +1926,6 @@ msgstr "خصوصیات"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "عوامی"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "شائع کرنے کی جگہیں"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} پر شائع کریں"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "دوبارہ بھیجیں"
 msgid "Send email"
 msgstr "ای میل بھیجیں"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "چیٹ میں بھیجیں"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "سیٹنگز"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "شیئر کریں"
 
@@ -2696,7 +2662,7 @@ msgstr "اپ لوڈ کی پیش رفت"
 msgid "Upload version"
 msgstr "ورژن اپ لوڈ کریں"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "اپنا پہلا بلڈ اپ لوڈ کریں"
 
@@ -2736,7 +2702,7 @@ msgstr "ای میل ایڈریس کی تصدیق کریں"
 msgid "Version {0} uploaded"
 msgstr "ورژن {0} اپ لوڈ ہو گیا"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "ورژن کی تاریخ"
 

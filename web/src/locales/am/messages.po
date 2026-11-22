@@ -47,11 +47,6 @@ msgstr "(እርስዎ)"
 msgid "[not set]"
 msgstr "[አልተዘጋጀም]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# ቅጂ} other {# ቅጂዎች}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# ተመርጧል} other {# ተመርጠዋል}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ውስጠኛ} other {+# ውስጠኛ}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} ይገኛል"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "ማንኛውም ሰው {entityLabel} እንዲፈልግ ፍቀድ"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "ደርድር በ ፍቀድ"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "በተጨማሪ የሚታተምበት"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "ተቀድቷል"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ወደ ቅንጥብ ሰሌዳ ተቀድቷል"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "በዚያ የታተሙ ቅጂዎች፦ {0}። ካልሰረዟቸው በስተቀር ይቆያሉ።"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "በዚያ የታተሙ ቅጂዎች፦ {0}። ካልሰረዟቸው በ�
 msgid "Copy"
 msgstr "ቅዳ"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "አገናኝ ቅዳ"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "ይህን አገናኝ ይቅዱ እና ለመጫን ወደ Mochi አገልጋይዎ መተግበሪያዎች ገጽ ይለጥፉ።"
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "ቅጂዎቹን መሰረዝ አልተቻለም"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "ይህን ሰነድ መጫን አልተቻለም። እባክዎ በኋላ እንደገና ይሞክሩ።"
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "መለያዎቹን ማስቀመጥ አልተቻለም"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "ዓምድ ሰርዝ"
 msgid "Delete comment"
 msgstr "አስተያየት ሰርዝ"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "ቅጂዎችን ሰርዝ"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "መስክ ሰርዝ"
@@ -916,11 +899,6 @@ msgstr "አማራጭ ሰርዝ"
 msgid "Delete option {0}"
 msgstr "አማራጭ {0} ሰርዝ"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "በ{0} ላይ ያሉት ቅጂዎች ይሰረዙ?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "ቻናል ሰርዝ"
@@ -936,11 +914,6 @@ msgstr "በድሮ ሰርቨር ላይ ያለ መለያህን ሰርዝ"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "ተሰርዟል"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} ቅጂዎች ተሰርዘዋል"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "መለያ መጨመር አልተሳካም"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "መተግበሪያ መፍጠር አልተሳካም"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "አገናኝ መፍጠር አልተሳካም"
 
@@ -1409,10 +1383,6 @@ msgstr "የንጥል ዝርዝሮች"
 msgid "Just now"
 msgstr "አሁን"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "አቆይ"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "የቁልፍ ሰሌዳ አቋራጮች"
@@ -1437,10 +1407,6 @@ msgstr "ፊደላት፣ ቁጥሮች፣ ክፍተቶች፣ ሰረዞች እና �
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ብርሃን"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "አገናኝ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "ምንም ተጠቃሚዎች አልተገኙም"
 msgid "No version"
 msgstr "ምንም ስሪት የለም"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "ምንም ስሪቶች የሉም"
 
@@ -1905,6 +1871,10 @@ msgstr "እባክዎ እንደገና ይሞክሩ።"
 msgid "Please wait a moment and try again."
 msgstr "እባክዎ ትንሽ ይጠብቁና እንደገና ይሞክሩ።"
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "ወደ ፊድ ለጥፍ"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "ልጥፎች"
@@ -1956,16 +1926,6 @@ msgstr "ባህሪያት"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "ሕዝባዊ"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "የሚታተምበት"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "ወደ {0} አትም"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "እንደገና ላክ"
 msgid "Send email"
 msgstr "ኢሜይል ላክ"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "በውይይት ውስጥ ላክ"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "ቅንብሮች"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "አጋራ"
 
@@ -2696,7 +2662,7 @@ msgstr "የመስቀል ሂደት"
 msgid "Upload version"
 msgstr "ስሪት ስቀል"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "የመጀመሪያ ግንባታዎን ይስቀሉ"
 
@@ -2736,7 +2702,7 @@ msgstr "የኢሜይል አድራሻ ያረጋግጡ"
 msgid "Version {0} uploaded"
 msgstr "ስሪት {0} ተሰቅሏል"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "የስሪት ታሪክ"
 

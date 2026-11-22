@@ -47,11 +47,6 @@ msgstr "(siz)"
 msgid "[not set]"
 msgstr "[bellenilmedik]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# nusga} other {# nusga}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# saýlandy} other {# saýlandy}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# içki} other {+# içki}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} elýeterli"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Islendik adama {entityLabel} gözlemäge rugsat ber"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Tertipleşdirmäge rugsat bermek"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Şeýle hem neşir et"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Göçürildi"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Aralyk buferine nusgalandy"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Ol ýerde neşir edilen nusgalar: {0}. Siz pozmasaňyz, olar galar."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Ol ýerde neşir edilen nusgalar: {0}. Siz pozmasaňyz, olar galar."
 msgid "Copy"
 msgstr "Nusgalamak"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Baglanyşygy nusgalamak"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Bu salgyny göçüriň we gurnamak üçin Mochi serweriňiziň Programmalar sahypasynda ýerleşdiriň."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Nusgalary pozup bolmady"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Bu resminamany ýüklemedi. Soň gaýtadan synanyşyň."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Hasaplary ýatda saklap bolmady"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Sütüni pozmak"
 msgid "Delete comment"
 msgstr "Teswiri pozmak"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Nusgalary pozmak"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Meýdany pozmak"
@@ -916,11 +899,6 @@ msgstr "Wariant pozmak"
 msgid "Delete option {0}"
 msgstr "{0} wariant pozmak"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} hasabyndaky nusgalar pozulsynmy?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Kanaly pozmak"
@@ -936,11 +914,6 @@ msgstr "Köne serwerdäki hasabyňyzy pozy"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Pozuldy"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} nusga pozuldy"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Hasap goşulmady"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Programma döredilmedi"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Baglanyşyk döredilmedi"
 
@@ -1409,10 +1383,6 @@ msgstr "Element jikme-jiklikleri"
 msgid "Just now"
 msgstr "Häzir"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Saklamak"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Klawiatura gysga ýollary"
@@ -1437,10 +1407,6 @@ msgstr "Diňe harplar, sanlar, boşluklar, defisler we kese çyzyklar"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Açyk"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Salgy"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Ulanyjylar tapylmady"
 msgid "No version"
 msgstr "Wersiýa ýok"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Wersiýalar ýok"
 
@@ -1905,6 +1871,10 @@ msgstr "Haýyş, gaýtadan synanyşyň."
 msgid "Please wait a moment and try again."
 msgstr "Biraz garaşyň we täzeden synanyşyň."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Akyma çap et"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Postlar"
@@ -1956,16 +1926,6 @@ msgstr "Häsiýetler"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Köpçülige açyk"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Neşir edilýän ýerler"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} hasabynda neşir etmek"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Täzeden iber"
 msgid "Send email"
 msgstr "E-poçt iber"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Söhbetde iber"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Sazlamalar"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Paýlaşmak"
 
@@ -2696,7 +2662,7 @@ msgstr "Ýükleme ýagdaýy"
 msgid "Upload version"
 msgstr "Wersiýany ýükle"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Ilkinji buildiňizi ýükläň"
 
@@ -2736,7 +2702,7 @@ msgstr "E-poçta salgysyny tassykla"
 msgid "Version {0} uploaded"
 msgstr "{0} wersiýasy ýüklendi"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Wersiýa taryhy"
 

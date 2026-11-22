@@ -47,11 +47,6 @@ msgstr "(þú)"
 msgid "[not set]"
 msgstr "[ekki stillt]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# afrit} other {# afrit}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# valið} other {# valin}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# undirliður} other {+# undirliðir}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} er í boði"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Leyfa öllum að leita að {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Leyfa röðun eftir"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Birta líka á"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Afritað"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Afritað á klippiborðið"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Afrit birt þar: {0}. Þau haldast nema þú eyðir þeim."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Afrit birt þar: {0}. Þau haldast nema þú eyðir þeim."
 msgid "Copy"
 msgstr "Afrita"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Afrita tengil"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Afritaðu þennan hlekk og límdu hann á Forrit-síðu Mochi-þjónsins þíns til að setja upp."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Ekki tókst að eyða afritunum"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Ekki tókst að hlaða þessu skjali. Reyndu aftur síðar."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Ekki tókst að vista reikningana"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Eyða dálki"
 msgid "Delete comment"
 msgstr "Eyða athugasemd"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Eyða afritum"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Eyða sviði"
@@ -916,11 +899,6 @@ msgstr "Eyða valkosti"
 msgid "Delete option {0}"
 msgstr "Eyða valkosti {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Eyða afritunum á {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Eyða rás"
@@ -936,11 +914,6 @@ msgstr "Eyddu reikningnum þínum á gamla þjóninum"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Eytt"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} afritum eytt"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Tókst ekki að bæta við reikningi"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Tókst ekki að búa til forrit"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Tókst ekki að búa til tengil"
 
@@ -1409,10 +1383,6 @@ msgstr "Upplýsingar um atriði"
 msgid "Just now"
 msgstr "Rétt í þessu"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Halda"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Flýtilyklar"
@@ -1437,10 +1407,6 @@ msgstr "Aðeins bókstafir, tölur, bil, bandstrik og skástrik"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Ljóst"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Tengill"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Engir notendur fundust"
 msgid "No version"
 msgstr "Engin útgáfa"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Engar útgáfur"
 
@@ -1905,6 +1871,10 @@ msgstr "Reyndu aftur."
 msgid "Please wait a moment and try again."
 msgstr "Bíddu aðeins og reyndu aftur."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Birta í streymi"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Færslur"
@@ -1956,16 +1926,6 @@ msgstr "Eiginleikar"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Opinbert"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Birta á"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Birta á {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Senda aftur"
 msgid "Send email"
 msgstr "Senda tölvupóst"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Senda í spjalli"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Stillingar"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Deila"
 
@@ -2696,7 +2662,7 @@ msgstr "Framvinda upphleðslu"
 msgid "Upload version"
 msgstr "Hlaða upp útgáfu"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Hladdu upp fyrstu smíðinni þinni"
 
@@ -2736,7 +2702,7 @@ msgstr "Sannprófa netfang"
 msgid "Version {0} uploaded"
 msgstr "Útgáfu {0} hlaðið upp"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Útgáfusaga"
 

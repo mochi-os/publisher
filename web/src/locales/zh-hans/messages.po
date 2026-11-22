@@ -47,11 +47,6 @@ msgstr "(你)"
 msgid "[not set]"
 msgstr "[未设置]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# 个副本} other {# 个副本}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {已选 #} other {已选 #}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# 个嵌套}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} 已可用"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "允许任何人搜索{entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "允许排序方式"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "同时发布到"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "已复制"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "已复制到剪贴板"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "在那里发布的副本：{0} 份。除非你删除，否则它们会一直保留。"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "在那里发布的副本：{0} 份。除非你删除，否则它们会�
 msgid "Copy"
 msgstr "复制"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "复制链接"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "复制此链接并粘贴到您的 Mochi 服务器的应用页面进行安装。"
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "无法删除副本"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "无法加载此文档。请稍后重试。"
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "无法保存账户"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "删除列"
 msgid "Delete comment"
 msgstr "删除评论"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "删除副本"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "删除字段"
@@ -916,11 +899,6 @@ msgstr "删除选项"
 msgid "Delete option {0}"
 msgstr "删除选项 {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "删除 {0} 上的副本？"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "删除通道"
@@ -936,11 +914,6 @@ msgstr "删除旧服务器上的账户"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "已删除"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "已删除 {0} 个副本"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "添加账户失败"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "创建应用失败"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "创建链接失败"
 
@@ -1409,10 +1383,6 @@ msgstr "条目详情"
 msgid "Just now"
 msgstr "刚刚"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "保留"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
@@ -1437,10 +1407,6 @@ msgstr "仅限字母、数字、空格、连字符和斜杠"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "浅色"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "链接"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "未找到用户"
 msgid "No version"
 msgstr "无版本"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "无版本"
 
@@ -1905,6 +1871,10 @@ msgstr "请重试。"
 msgid "Please wait a moment and try again."
 msgstr "请稍等片刻，然后重试。"
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "发布到信息流"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "帖子"
@@ -1956,16 +1926,6 @@ msgstr "属性"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "公开"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "发布到"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "发布到 {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "再次发送"
 msgid "Send email"
 msgstr "发送邮件"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "发送到聊天"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "设置"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "分享"
 
@@ -2696,7 +2662,7 @@ msgstr "上传进度"
 msgid "Upload version"
 msgstr "上传版本"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "上传你的第一个构建"
 
@@ -2736,7 +2702,7 @@ msgstr "验证邮箱地址"
 msgid "Version {0} uploaded"
 msgstr "版本 {0} 已上传"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "版本历史"
 

@@ -47,11 +47,6 @@ msgstr "(tu)"
 msgid "[not set]"
 msgstr "[nesetat]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# copie} few {# copii} other {# de copii}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# selectat} few {# selectate} other {# selectate}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# imbricat} few {+# imbricate} other {+# imbricate}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} este disponibil"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Permite oricui să caute {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Permite sortarea după"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Publică și pe"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Copiat"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Copiat în clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Copii publicate acolo: {0}. Rămân acolo dacă nu le ștergi."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Copii publicate acolo: {0}. Rămân acolo dacă nu le ștergi."
 msgid "Copy"
 msgstr "Copiază"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Copiază linkul"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Copiază acest link și lipește-l în pagina Aplicații a serverului tău Mochi pentru a o instala."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Nu s-au putut șterge copiile"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Nu s-a putut încărca acest document. Încearcă din nou mai târziu."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Nu s-au putut salva conturile"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Șterge coloana"
 msgid "Delete comment"
 msgstr "Șterge comentariul"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Șterge copiile"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Șterge câmpul"
@@ -916,11 +899,6 @@ msgstr "Șterge opțiunea"
 msgid "Delete option {0}"
 msgstr "Șterge opțiunea {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Ștergi copiile de pe {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Șterge canalul"
@@ -936,11 +914,6 @@ msgstr "Ștergeți contul de pe serverul vechi"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Șters"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Copii șterse: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Adăugarea contului a eșuat"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Crearea aplicației a eșuat"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Crearea linkului a eșuat"
 
@@ -1409,10 +1383,6 @@ msgstr "Detalii element"
 msgid "Just now"
 msgstr "Chiar acum"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Păstrează"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Scurtături de tastatură"
@@ -1437,10 +1407,6 @@ msgstr "Doar litere, cifre, spații, cratime și bare oblice"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Luminos"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Nu s-au găsit utilizatori"
 msgid "No version"
 msgstr "Nicio versiune"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Nicio versiune"
 
@@ -1905,6 +1871,10 @@ msgstr "Încearcă din nou."
 msgid "Please wait a moment and try again."
 msgstr "Așteptați un moment și încercați din nou."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Publică într-un flux"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Postări"
@@ -1956,16 +1926,6 @@ msgstr "Proprietăți"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Public"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Publică pe"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Publică pe {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Trimite din nou"
 msgid "Send email"
 msgstr "Trimite email"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Trimite într-o conversație"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Setări"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Partajează"
 
@@ -2696,7 +2662,7 @@ msgstr "Progresul încărcării"
 msgid "Upload version"
 msgstr "Încarcă versiunea"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Încarcă primul tău build"
 
@@ -2736,7 +2702,7 @@ msgstr "Verifică adresa de email"
 msgid "Version {0} uploaded"
 msgstr "Versiunea {0} a fost încărcată"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Istoricul versiunilor"
 

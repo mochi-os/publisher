@@ -21,10 +21,6 @@ const endpoints = {
     trackDelete: (id: string) => path`${id}/-/track/delete`,
     defaultTrackSet: (id: string) => path`${id}/-/default-track/set`,
     distributionSet: (id: string) => path`${id}/-/distribution/set`,
-    // Where the app's releases are announced on other networks
-    publish: (id: string) => path`${id}/-/publish`,
-    publishSet: (id: string) => path`${id}/-/publish/set`,
-    publishForget: (id: string) => path`${id}/-/publish/forget`,
   },
 } as const
 

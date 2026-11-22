@@ -47,11 +47,6 @@ msgstr "(sina)"
 msgid "[not set]"
 msgstr "[määramata]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# koopia} other {# koopiat}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# valitud} other {# valitud}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# pesastatud} other {+# pesastatud}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} on saadaval"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Luba kõigil otsida {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Luba sortimine"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Avalda ka"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Kopeeritud"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Kopeeritud lõikelauale"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Sinna avaldatud koopiaid: {0}. Need jäävad alles, kui sa neid ei kustuta."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Sinna avaldatud koopiaid: {0}. Need jäävad alles, kui sa neid ei kustu
 msgid "Copy"
 msgstr "Kopeeri"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Kopeeri link"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Kopeeri see link ja kleebi see oma Mochi-serveri Rakenduste lehele paigaldamiseks."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Koopiaid ei õnnestunud kustutada"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Selle dokumendi laadimine ebaõnnestus. Palun proovi hiljem uuesti."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Kontosid ei õnnestunud salvestada"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Kustuta veerg"
 msgid "Delete comment"
 msgstr "Kustuta kommentaar"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Kustuta koopiad"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Kustuta väli"
@@ -916,11 +899,6 @@ msgstr "Kustuta valik"
 msgid "Delete option {0}"
 msgstr "Kustuta valik {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Kas kustutada koopiad kontol {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Kustuta kanal"
@@ -936,11 +914,6 @@ msgstr "Kustuta konto vanalt serverilt"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Kustutatud"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Kustutatud koopiaid: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Konto lisamine ebaõnnestus"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Rakenduse loomine ebaõnnestus"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Lingi loomine ebaõnnestus"
 
@@ -1409,10 +1383,6 @@ msgstr "Elemendi üksikasjad"
 msgid "Just now"
 msgstr "Just praegu"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Säilita"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Klahvikombinatsioonid"
@@ -1437,10 +1407,6 @@ msgstr "Ainult tähed, numbrid, tühikud, sidekriipsud ja kaldkriipsud"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Hele"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Link"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Kasutajaid ei leitud"
 msgid "No version"
 msgstr "Versiooni pole"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Versioone pole"
 
@@ -1905,6 +1871,10 @@ msgstr "Proovi uuesti."
 msgid "Please wait a moment and try again."
 msgstr "Palun oota hetk ja proovi uuesti."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Postita voogu"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Postitused"
@@ -1956,16 +1926,6 @@ msgstr "Atribuudid"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Avalik"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Kuhu avaldada"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Avalda kontole {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Saada uuesti"
 msgid "Send email"
 msgstr "Saada e-kiri"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Saada vestlusesse"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Seaded"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Jaga"
 
@@ -2696,7 +2662,7 @@ msgstr "Üleslaadimise edenemine"
 msgid "Upload version"
 msgstr "Laadi versioon üles"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Laadi üles oma esimene build"
 
@@ -2736,7 +2702,7 @@ msgstr "Kontrolli e-posti aadressi"
 msgid "Version {0} uploaded"
 msgstr "Versioon {0} üles laaditud"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Versioonide ajalugu"
 

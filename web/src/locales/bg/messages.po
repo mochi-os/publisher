@@ -47,11 +47,6 @@ msgstr "(вие)"
 msgid "[not set]"
 msgstr "[не е зададено]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# копие} other {# копия}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# избран} other {# избрани}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# вложен} other {+# вложени}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} е наличен"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Разрешаване на всеки да търси {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Позволи сортиране по"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Публикуване и в"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Копирано"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Копирано в клипборда"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Копия, публикувани там: {0}. Те остават, освен ако не ги изтриете."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Копия, публикувани там: {0}. Те остават, о�
 msgid "Copy"
 msgstr "Копирай"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Копирай връзката"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Копирайте тази връзка и я поставете на страницата Приложения на вашия Mochi сървър, за да я инсталирате."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Копията не можаха да бъдат изтрити"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Документът не може да бъде зареден. Моля, опитайте по-късно."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Акаунтите не можаха да бъдат запазени"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Изтрий колоната"
 msgid "Delete comment"
 msgstr "Изтрий коментара"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Изтрий копията"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Изтрий полето"
@@ -916,11 +899,6 @@ msgstr "Изтрий опцията"
 msgid "Delete option {0}"
 msgstr "Изтрий опцията {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Да се изтрият ли копията в {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Изтрий канал"
@@ -936,11 +914,6 @@ msgstr "Изтрийте профила си на стария сървър"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Изтрито"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Изтрити копия: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Неуспешно добавяне на акаунт"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Неуспешно създаване на приложение"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Неуспешно създаване на връзка"
 
@@ -1409,10 +1383,6 @@ msgstr "Подробности за елемента"
 msgid "Just now"
 msgstr "Току-що"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Запази"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Клавишни комбинации"
@@ -1437,10 +1407,6 @@ msgstr "Само букви, цифри, интервали, тирета и н�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Светъл"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Връзка"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Не са намерени потребители"
 msgid "No version"
 msgstr "Без версия"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Няма версии"
 
@@ -1905,6 +1871,10 @@ msgstr "Опитайте отново."
 msgid "Please wait a moment and try again."
 msgstr "Моля, изчакайте малко и опитайте отново."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Публикувай в емисия"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Публикации"
@@ -1956,16 +1926,6 @@ msgstr "Свойства"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Публичен"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Публикуване в"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Публикуване в {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Изпрати отново"
 msgid "Send email"
 msgstr "Изпрати имейл"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Изпрати в чат"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Настройки"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Сподели"
 
@@ -2696,7 +2662,7 @@ msgstr "Напредък на качването"
 msgid "Upload version"
 msgstr "Качи версия"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Качете първия си билд"
 
@@ -2736,7 +2702,7 @@ msgstr "Потвърди имейл адреса"
 msgid "Version {0} uploaded"
 msgstr "Версия {0} е качена"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "История на версиите"
 

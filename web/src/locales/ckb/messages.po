@@ -47,11 +47,6 @@ msgstr "(تۆ)"
 msgid "[not set]"
 msgstr "[دانەنراوە]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# کۆپی} other {# کۆپی}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# هەڵبژێردراو} other {# هەڵبژێردرا
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ناوەکی} other {+# ناوەکی}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} بەردەستە"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "ڕێگە بدە بە هەموان بۆ گەڕان بەدوای {entityLa
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "ڕێگە بدە بە ڕیزکردن بەپێی"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "هەروەها بڵاوبکەرەوە بۆ"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "کۆپی کرا"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "کۆپی کرا بۆ کلیپبۆرد"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "کۆپییە بڵاوکراوەکان لەوێ: {0}. دەمێننەوە مەگەر بیانسڕیتەوە."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "کۆپییە بڵاوکراوەکان لەوێ: {0}. دەمێننەوە 
 msgid "Copy"
 msgstr "کۆپیکردن"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "کۆپیکردنی بەستەر"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "ئەم بەستەرە لەبەرگرەوە و لە پەڕەی ئەپەکانی ڕاژەکارەکەی Mochi خۆتدا بیلکێنە بۆ دامەزراندن."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "نەتوانرا کۆپییەکان بسڕدرێنەوە"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "ئەم دۆکومێنتە نەخوێنرایەوە. تکایە دواتر هەوڵ بدە."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "نەتوانرا هەژمارەکان پاشەکەوت بکرێن"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "سڕینەوەی ستوون"
 msgid "Delete comment"
 msgstr "سڕینەوەی لێدوان"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "سڕینەوەی کۆپییەکان"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "سڕینەوەی خانە"
@@ -916,11 +899,6 @@ msgstr "سڕینەوەی هەڵبژاردە"
 msgid "Delete option {0}"
 msgstr "سڕینەوەی هەڵبژاردەی {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "کۆپییەکانی سەر {0} بسڕدرێنەوە؟"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "سڕینەوەی کەناڵ"
@@ -936,11 +914,6 @@ msgstr "هەژمارەکەت لە سێرڤەری کۆنەکەوە بسڕەوە"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "سڕایەوە"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} کۆپی سڕانەوە"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "زیادکردنی هەژمار سەرکەوتوو نەبوو"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "دروستکردنی ئەپ سەرکەوتوو نەبوو"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "دروستکردنی بەستەر سەرکەوتوو نەبوو"
 
@@ -1409,10 +1383,6 @@ msgstr "وردەکارییەکانی بڕگە"
 msgid "Just now"
 msgstr "هەر ئێستا"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "هێشتنەوە"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "کورتە کلیلەکان"
@@ -1437,10 +1407,6 @@ msgstr "تەنها پیت، ژمارە، بۆشایی، هێڵی بچووک و �
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "ڕووناک"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "بەستەر"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "هیچ بەکارهێنەرێک نەدۆزرایەوە"
 msgid "No version"
 msgstr "هیچ وەشانێک نییە"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "هیچ وەشانێک نییە"
 
@@ -1905,6 +1871,10 @@ msgstr "تکایە دووبارە هەوڵ بدەرەوە."
 msgid "Please wait a moment and try again."
 msgstr "تکایە کەمێک چاوەڕوان بە و دووبارە هەوڵ بدەوە."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "لە فیدێکدا بڵاوی بکەرەوە"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "پۆستەکان"
@@ -1956,16 +1926,6 @@ msgstr "تایبەتمەندییەکان"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "گشتی"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "بڵاوکردنەوە بۆ"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "بڵاوکردنەوە بۆ {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "دیسان بنێرە"
 msgid "Send email"
 msgstr "ئیمەیڵ بنێرە"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "لە گفتوگۆیەکدا بینێرە"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "ڕێکخستنەکان"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "هاوبەش بکە"
 
@@ -2696,7 +2662,7 @@ msgstr "پێشکەوتنی بارکردن"
 msgid "Upload version"
 msgstr "بارکردنی وەشان"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "یەکەم بیڵدەکەت باربکە"
 
@@ -2736,7 +2702,7 @@ msgstr "ناونیشانی ئیمەیڵ پشتڕاستبکە"
 msgid "Version {0} uploaded"
 msgstr "وەشانی {0} بارکرا"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "مێژووی وەشانەکان"
 

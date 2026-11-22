@@ -47,11 +47,6 @@ msgstr "(jy)"
 msgid "[not set]"
 msgstr "[nie gestel nie]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopie} other {# kopieë}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# gekies} other {# gekies}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# geneste} other {+# geneste}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} is beskikbaar"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Laat enigiemand toe om na {entityLabel} te soek"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Laat sortering toe volgens"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Plaas ook op"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Gekopieer"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Gekopieer na knipbord"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Kopieë daar gepubliseer: {0}. Hulle bly tensy jy hulle verwyder."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Kopieë daar gepubliseer: {0}. Hulle bly tensy jy hulle verwyder."
 msgid "Copy"
 msgstr "Kopieer"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Kopieer skakel"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Kopieer hierdie skakel en plak dit op die Apps-bladsy van jou Mochi-bediener om te installeer."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Kon nie die kopieë verwyder nie"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Kon nie hierdie dokument laai nie. Probeer asseblief later weer."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Kon nie die rekeninge stoor nie"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Verwyder kolom"
 msgid "Delete comment"
 msgstr "Verwyder kommentaar"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Verwyder kopieë"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Verwyder veld"
@@ -916,11 +899,6 @@ msgstr "Verwyder opsie"
 msgid "Delete option {0}"
 msgstr "Verwyder opsie {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Verwyder die kopieë op {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Verwyder kanaal"
@@ -936,11 +914,6 @@ msgstr "Vee jou rekening op die ou bediener uit"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Geskrap"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} kopieë verwyder"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Kon nie rekening byvoeg nie"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Kon nie toepassing skep nie"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Kon nie skakel skep nie"
 
@@ -1409,10 +1383,6 @@ msgstr "Itembesonderhede"
 msgid "Just now"
 msgstr "Nou net"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Behou"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Sleutelbordkortpaaie"
@@ -1437,10 +1407,6 @@ msgstr "Slegs letters, syfers, spasies, koppeltekens en skuinsstrepe"
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Lig"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Skakel"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Geen gebruikers gevind nie"
 msgid "No version"
 msgstr "Geen weergawe"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Geen weergawes"
 
@@ -1905,6 +1871,10 @@ msgstr "Probeer asseblief weer."
 msgid "Please wait a moment and try again."
 msgstr "Wag asseblief 'n oomblik en probeer weer."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Plaas op 'n voer"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Plasings"
@@ -1956,16 +1926,6 @@ msgstr "Eienskappe"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Publiek"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Publiseer na"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Publiseer na {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Stuur weer"
 msgid "Send email"
 msgstr "Stuur e-pos"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Stuur in 'n geselsie"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Instellings"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Deel"
 
@@ -2696,7 +2662,7 @@ msgstr "Oplaaivordering"
 msgid "Upload version"
 msgstr "Laai weergawe op"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Laai jou eerste bou op"
 
@@ -2736,7 +2702,7 @@ msgstr "Verifieer e-posadres"
 msgid "Version {0} uploaded"
 msgstr "Weergawe {0} opgelaai"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Weergawegeskiedenis"
 

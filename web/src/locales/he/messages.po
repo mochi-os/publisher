@@ -47,11 +47,6 @@ msgstr "(אתה)"
 msgid "[not set]"
 msgstr "[לא מוגדר]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {עותק אחד} two {# עותקים} many {# עותקים} other {# עותקים}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# נבחר} two {# נבחרו} many {# נבחרו} othe
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# מקונן} two {+# מקוננים} many {+# מקוננים} other {+# מקוננים}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} זמין"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "לאפשר לכל אחד לחפש {entityLabel}"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "אפשר מיון לפי"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "פרסום גם אל"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "הועתק"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "הועתק ללוח"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "עותקים שפורסמו שם: {0}. הם יישארו אלא אם תמחק אותם."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "עותקים שפורסמו שם: {0}. הם יישארו אלא אם ת�
 msgid "Copy"
 msgstr "העתק"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "העתק קישור"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "העתיקו את הקישור הזה והדביקו אותו בעמוד האפליקציות של שרת Mochi שלכם כדי להתקין."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "לא ניתן למחוק את העותקים"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "לא ניתן היה לטעון מסמך זה. אנא נסה שוב מאוחר יותר."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "לא ניתן לשמור את החשבונות"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "מחק עמודה"
 msgid "Delete comment"
 msgstr "מחק תגובה"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "מחק עותקים"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "מחק שדה"
@@ -916,11 +899,6 @@ msgstr "מחק אפשרות"
 msgid "Delete option {0}"
 msgstr "מחק אפשרות {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "למחוק את העותקים ב-{0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "מחיקת ערוץ"
@@ -936,11 +914,6 @@ msgstr "מחק את חשבונך בשרת הישן"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "נמחק"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "נמחקו {0} עותקים"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "הוספת החשבון נכשלה"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "יצירת האפליקציה נכשלה"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "יצירת הקישור נכשלה"
 
@@ -1409,10 +1383,6 @@ msgstr "פרטי פריט"
 msgid "Just now"
 msgstr "הרגע"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "השאר"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "קיצורי מקלדת"
@@ -1437,10 +1407,6 @@ msgstr "אותיות, ספרות, רווחים, מקפים ולוכסנים בל
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "בהיר"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "קישור"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "לא נמצאו משתמשים"
 msgid "No version"
 msgstr "אין גרסה"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "אין גרסאות"
 
@@ -1905,6 +1871,10 @@ msgstr "אנא נסה שוב."
 msgid "Please wait a moment and try again."
 msgstr "יש להמתין מעט ולנסות שוב."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "פרסום בפיד"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "פוסטים"
@@ -1956,16 +1926,6 @@ msgstr "מאפיינים"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "ציבורי"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "פרסום אל"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "פרסום אל {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "שלח שוב"
 msgid "Send email"
 msgstr "שלח אימייל"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "שליחה בצ'אט"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "הגדרות"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "שתף"
 
@@ -2696,7 +2662,7 @@ msgstr "התקדמות ההעלאה"
 msgid "Upload version"
 msgstr "העלה גרסה"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "העלו את ה-build הראשון שלכם"
 
@@ -2736,7 +2702,7 @@ msgstr "אמת כתובת אימייל"
 msgid "Version {0} uploaded"
 msgstr "גרסה {0} הועלתה"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "היסטוריית גרסאות"
 

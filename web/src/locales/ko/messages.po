@@ -47,11 +47,6 @@ msgstr "(나)"
 msgid "[not set]"
 msgstr "[설정 안 됨]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {사본 #개} other {사본 #개}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# 선택됨} other {# 선택됨}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# 중첩}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version}을(를) 사용할 수 있습니다"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "누구나 {entityLabel} 검색을 허용"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "정렬 허용"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "함께 게시할 곳"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "복사됨"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "클립보드에 복사되었어요"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "그곳에 게시된 사본: {0}개. 삭제하지 않으면 그대로 남아요."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "그곳에 게시된 사본: {0}개. 삭제하지 않으면 그대로 남
 msgid "Copy"
 msgstr "복사"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "링크 복사"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "이 링크를 복사하여 설치하려면 Mochi 서버의 앱 페이지에 붙여넣으세요."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "사본을 삭제할 수 없었어요"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "이 문서를 불러올 수 없었습니다. 잠시 후 다시 시도해 주세요."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "계정을 저장할 수 없었어요"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "컬럼 삭제"
 msgid "Delete comment"
 msgstr "댓글 삭제"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "사본 삭제"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "필드 삭제"
@@ -916,11 +899,6 @@ msgstr "옵션 삭제"
 msgid "Delete option {0}"
 msgstr "옵션 {0} 삭제"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0}의 사본을 삭제할까요?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "채널 삭제"
@@ -936,11 +914,6 @@ msgstr "이전 서버에서 계정 삭제"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "삭제됨"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "사본 {0}개를 삭제했어요"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "계정 추가에 실패했어요"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "앱 생성에 실패했어요"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "링크 생성에 실패했어요"
 
@@ -1409,10 +1383,6 @@ msgstr "항목 세부 정보"
 msgid "Just now"
 msgstr "방금"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "유지"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "키보드 단축키"
@@ -1437,10 +1407,6 @@ msgstr "문자, 숫자, 공백, 하이픈, 슬래시만 사용할 수 있습니�
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "라이트"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "링크"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "사용자를 찾을 수 없어요"
 msgid "No version"
 msgstr "버전 없음"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "버전이 없어요"
 
@@ -1905,6 +1871,10 @@ msgstr "다시 시도해 주세요."
 msgid "Please wait a moment and try again."
 msgstr "잠시 후 다시 시도해 주세요."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "피드에 게시"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "게시물"
@@ -1956,16 +1926,6 @@ msgstr "속성"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "공개"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "게시 대상"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0}에 게시"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "다시 보내기"
 msgid "Send email"
 msgstr "이메일 보내기"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "채팅으로 보내기"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "설정"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "공유"
 
@@ -2696,7 +2662,7 @@ msgstr "업로드 진행률"
 msgid "Upload version"
 msgstr "버전 업로드"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "첫 빌드를 업로드해 보세요"
 
@@ -2736,7 +2702,7 @@ msgstr "이메일 주소 확인"
 msgid "Version {0} uploaded"
 msgstr "버전 {0}이(가) 업로드되었어요"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "버전 기록"
 

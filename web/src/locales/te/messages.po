@@ -47,11 +47,6 @@ msgstr "(మీరు)"
 msgid "[not set]"
 msgstr "[సెట్ చేయలేదు]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# కాపీ} other {# కాపీలు}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# ఎంచుకోబడింది} other {# ఎం
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# లోపలిది} other {+# లోపలివి}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} అందుబాటులో ఉంది"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "{entityLabel} కోసం వెతకడానికి ఎవరి�
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "వీటి ద్వారా క్రమబద్ధీకరణను అనుమతించండి"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "ఇక్కడ కూడా ప్రచురించు"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "కాపీ అయింది"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "క్లిప్‌బోర్డ్‌కి కాపీ చేయబడింది"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "అక్కడ ప్రచురించిన కాపీలు: {0}. మీరు వాటిని తొలగించే వరకు అవి అలాగే ఉంటాయి."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "అక్కడ ప్రచురించిన కాపీలు: {0
 msgid "Copy"
 msgstr "కాపీ చేయండి"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "లింక్‌ను కాపీ చేయండి"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "ఈ లింక్‌ను కాపీ చేసి, ఇన్‌స్టాల్ చేయడానికి మీ Mochi సర్వర్ యొక్క యాప్‌లు పేజీలో పేస్ట్ చేయండి."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "కాపీలను తొలగించడం సాధ్యం కాలేదు"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "ఈ పత్రాన్ని లోడ్ చేయలేకపోయింది. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "ఖాతాలను సేవ్ చేయడం సాధ్యం కాలేదు"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "కాలమ్‌ను తొలగించండి"
 msgid "Delete comment"
 msgstr "వ్యాఖ్యను తొలగించండి"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "కాపీలను తొలగించండి"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "ఫీల్డ్‌ను తొలగించండి"
@@ -916,11 +899,6 @@ msgstr "ఎంపికను తొలగించండి"
 msgid "Delete option {0}"
 msgstr "ఎంపిక {0}ని తొలగించండి"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0}లోని కాపీలను తొలగించాలా?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "ఛానెల్‌ను తొలగించండి"
@@ -936,11 +914,6 @@ msgstr "పాత సర్వర్‌లో మీ ఖాతాను తొ�
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "తొలగించబడింది"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} కాపీలు తొలగించబడ్డాయి"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "ఖాతాను జోడించడంలో విఫలమైంది"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "యాప్‌ను సృష్టించడంలో విఫలమైంది"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "లింక్‌ను సృష్టించడంలో విఫలమైంది"
 
@@ -1409,10 +1383,6 @@ msgstr "అంశం వివరాలు"
 msgid "Just now"
 msgstr "ఇప్పుడే"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "ఉంచు"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "కీబోర్డ్ షార్ట్‌కట్‌లు"
@@ -1437,10 +1407,6 @@ msgstr "అక్షరాలు, సంఖ్యలు, ఖాళీలు, హ
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "లైట్"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "లింక్"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "యూజర్‌లు ఎవరూ కనుగొనబడలేద�
 msgid "No version"
 msgstr "వెర్షన్ లేదు"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "వెర్షన్‌లు లేవు"
 
@@ -1905,6 +1871,10 @@ msgstr "దయచేసి మళ్లీ ప్రయత్నించండ�
 msgid "Please wait a moment and try again."
 msgstr "కాసేపు వేచి ఉండి, మళ్లీ ప్రయత్నించండి."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "ఫీడ్‌లో పోస్ట్ చేయండి"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "పోస్ట్‌లు"
@@ -1956,16 +1926,6 @@ msgstr "లక్షణాలు"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "పబ్లిక్"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "ప్రచురించే స్థానాలు"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0}కి ప్రచురించు"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "మళ్ళీ పంపండి"
 msgid "Send email"
 msgstr "ఇమెయిల్ పంపండి"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "చాట్‌లో పంపండి"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "సెట్టింగ్‌లు"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "పంచుకోండి"
 
@@ -2696,7 +2662,7 @@ msgstr "అప్‌లోడ్ పురోగతి"
 msgid "Upload version"
 msgstr "వెర్షన్‌ను అప్‌లోడ్ చేయండి"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "మీ మొదటి బిల్డ్‌ను అప్‌లోడ్ చేయండి"
 
@@ -2736,7 +2702,7 @@ msgstr "ఇమెయిల్ చిరునామాను ధృవీకర�
 msgid "Version {0} uploaded"
 msgstr "వెర్షన్ {0} అప్‌లోడ్ అయింది"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "వెర్షన్ చరిత్ర"
 

@@ -47,11 +47,6 @@ msgstr "(та)"
 msgid "[not set]"
 msgstr "[тогтоогоогүй]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# хуулбар} other {# хуулбар}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# сонгогдсон} other {# сонгогдсон}}
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# үүрлэсэн} other {+# үүрлэсэн}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} бэлэн боллоо"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Хүн бүр {entityLabel} хайж болохыг зөвшөөрөх"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Дараах байдлаар эрэмбэлэхийг зөвшөөрөх"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Мөн нийтлэх"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Хуулагдлаа"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Хуулбарласан"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Тэнд нийтлэгдсэн хуулбарууд: {0}. Та устгахгүй бол тэдгээр нь хэвээр үлдэнэ."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Тэнд нийтлэгдсэн хуулбарууд: {0}. Та устг
 msgid "Copy"
 msgstr "Хуулах"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Холбоос хуулах"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Энэ холбоосыг хуулж, Mochi серверийнхээ Аппууд хуудсанд оруулж суулгана уу."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Хуулбаруудыг устгаж чадсангүй"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Энэ баримт бичгийг ачаалж чадсангүй. Дараа дахин оролдоно уу."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Бүртгэлүүдийг хадгалж чадсангүй"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Багана устгах"
 msgid "Delete comment"
 msgstr "Сэтгэгдэл устгах"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Хуулбаруудыг устгах"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Талбар устгах"
@@ -916,11 +899,6 @@ msgstr "Сонголтыг устгах"
 msgid "Delete option {0}"
 msgstr "{0} сонголтыг устгах"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} дээрх хуулбаруудыг устгах уу?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Суваг устгах"
@@ -936,11 +914,6 @@ msgstr "Хуучин серверт байгаа бүртгэлээ устган
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Устгасан"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} хуулбар устгагдлаа"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Бүртгэл нэмж чадсангүй"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Апп үүсгэж чадсангүй"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Холбоос үүсгэж чадсангүй"
 
@@ -1409,10 +1383,6 @@ msgstr "Зүйлийн дэлгэрэнгүй"
 msgid "Just now"
 msgstr "Дөнгөж сая"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Үлдээх"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Гарын товчлолууд"
@@ -1437,10 +1407,6 @@ msgstr "Зөвхөн үсэг, тоо, хоосон зай, зураас, таш
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "Цайвар"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Холбоос"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "Хэрэглэгч олдсонгүй"
 msgid "No version"
 msgstr "Хувилбар алга"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Хувилбар алга"
 
@@ -1905,6 +1871,10 @@ msgstr "Дахин оролдоно уу."
 msgid "Please wait a moment and try again."
 msgstr "Түр хүлээгээд дахин оролдоно уу."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Фийдэд нийтлэх"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Нийтлэлүүд"
@@ -1956,16 +1926,6 @@ msgstr "Шинж чанарууд"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Нийтийн"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Нийтлэх газар"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Нийтлэх: {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Дахин илгээх"
 msgid "Send email"
 msgstr "Имэйл илгээх"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Чатад илгээх"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Тохиргоо"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Хуваалцах"
 
@@ -2696,7 +2662,7 @@ msgstr "Байршуулалтын явц"
 msgid "Upload version"
 msgstr "Хувилбарыг байршуулах"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Анхны бүтээцээ байршуулна уу"
 
@@ -2736,7 +2702,7 @@ msgstr "Имэйл хаягийг баталгаажуулах"
 msgid "Version {0} uploaded"
 msgstr "Хувилбар {0} байршуулагдлаа"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Хувилбарын түүх"
 

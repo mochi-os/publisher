@@ -47,11 +47,6 @@ msgstr "(siz)"
 msgid "[not set]"
 msgstr "[təyin edilməyib]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# nüsxə} other {# nüsxə}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# seçildi} other {# seçildi}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# daxili} other {+# daxili}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} əlçatandır"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -263,10 +262,6 @@ msgstr "Hər kəsə {entityLabel} axtarmağa icazə ver"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Sıralamağa icazə ver"
-
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Həmçinin dərc et"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -721,14 +716,10 @@ msgid "Copied"
 msgstr "Kopyalandı"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Mübadilə yaddaşına kopyalandı"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Orada dərc edilən nüsxələr: {0}. Siz silməsəniz, onlar qalır."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -741,21 +732,17 @@ msgstr "Orada dərc edilən nüsxələr: {0}. Siz silməsəniz, onlar qalır."
 msgid "Copy"
 msgstr "Kopyala"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Keçidi kopyala"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Bu linki kopyalayın və quraşdırmaq üçün Mochi serverinizin Tətbiqlər səhifəsinə yapışdırın."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Nüsxələr silinə bilmədi"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Bu sənəd yüklənə bilmədi. Daha sonra yenidən cəhd edin."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Hesablar yadda saxlanıla bilmədi"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -888,10 +875,6 @@ msgstr "Sütunu sil"
 msgid "Delete comment"
 msgstr "Şərhi sil"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Nüsxələri sil"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Sahəni sil"
@@ -916,11 +899,6 @@ msgstr "Variantı sil"
 msgid "Delete option {0}"
 msgstr "{0} variantını sil"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} üzərindəki nüsxələr silinsin?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Kanalı sil"
@@ -936,11 +914,6 @@ msgstr "Köhnə serverdə hesabınızı silin"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Silindi"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} nüsxə silindi"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1132,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Hesab əlavə etmək alınmadı"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1142,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Tətbiq yaratmaq alınmadı"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Link yaratmaq alınmadı"
 
@@ -1409,10 +1383,6 @@ msgstr "Element təfərrüatları"
 msgid "Just now"
 msgstr "İndicə"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Saxla"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Klaviatura qısayolları"
@@ -1437,10 +1407,6 @@ msgstr "Yalnız hərflər, rəqəmlər, boşluqlar, defislər və kəsik xətlə
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Light"
 msgstr "İşıqlı"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Keçid"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1721,7 +1687,7 @@ msgstr "İstifadəçi tapılmadı"
 msgid "No version"
 msgstr "Versiya yoxdur"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Versiya yoxdur"
 
@@ -1905,6 +1871,10 @@ msgstr "Zəhmət olmasa yenidən cəhd edin."
 msgid "Please wait a moment and try again."
 msgstr "Zəhmət olmasa, bir az gözləyin və yenidən cəhd edin."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Lentdə dərc et"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Postlar"
@@ -1956,16 +1926,6 @@ msgstr "Xüsusiyyətlər"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Açıq"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Dərc yerləri"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} hesabına dərc et"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2291,6 +2251,10 @@ msgstr "Yenidən göndər"
 msgid "Send email"
 msgstr "E-poçt göndər"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Söhbətdə göndər"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2330,6 +2294,8 @@ msgstr "Parametrlər"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Paylaş"
 
@@ -2696,7 +2662,7 @@ msgstr "Yükləmə gedişatı"
 msgid "Upload version"
 msgstr "Versiyanı yüklə"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "İlk build-inizi yükləyin"
 
@@ -2736,7 +2702,7 @@ msgstr "E-poçt ünvanını doğrulayın"
 msgid "Version {0} uploaded"
 msgstr "Versiya {0} yükləndi"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Versiya tarixçəsi"
 
