@@ -424,6 +424,7 @@ msgstr "Binääritiedostoa ei näytetä"
 msgid "Block {name}"
 msgstr "Estä {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +435,7 @@ msgstr "Estää"
 msgid "Blocked navigation to untrusted link"
 msgstr "Estetty siirtyminen epäluotettavaan linkkiin"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Estää"
@@ -530,6 +532,10 @@ msgstr "Muutettu"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} muutettu"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Luokka vaihdettu"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1022,6 +1028,7 @@ msgstr "Lataa"
 msgid "Download failed"
 msgstr "Lataus epäonnistui"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Duplikoi"
@@ -1435,6 +1442,7 @@ msgstr "Vaalea"
 msgid "Link"
 msgstr "Linkki"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Linkit"
@@ -1565,10 +1573,6 @@ msgstr "Lisää vaihtoehtoja"
 msgid "Moved"
 msgstr "Siirretty"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} siirretty"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1633,7 @@ msgstr "Seuraava kuukausi"
 msgid "Next year"
 msgstr "Seuraava vuosi"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -2014,6 +2019,7 @@ msgstr "Uudelleenohjataan kirjautumiseen."
 msgid "Reduce interest"
 msgstr "Vähennä kiinnostusta"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Liittyy"
@@ -2550,6 +2556,10 @@ msgstr "Liikaa pyyntöjä"
 msgid "Top"
 msgstr "Parhaat"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Ylin taso"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "Kanava \"{track}\" poistettu"
@@ -2631,6 +2641,11 @@ msgid "United States"
 msgstr "Yhdysvallat"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2782,6 +2797,7 @@ msgstr "Keskiviikko"
 msgid "Year"
 msgstr "Vuosi"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

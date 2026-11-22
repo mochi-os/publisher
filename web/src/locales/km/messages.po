@@ -424,6 +424,7 @@ msgstr "ឯកសារ​គោលពីរ​មិន​ត្រូវ​ប
 msgid "Block {name}"
 msgstr "រារាំង {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +435,7 @@ msgstr "ត្រូវបានរារាំងដោយ"
 msgid "Blocked navigation to untrusted link"
 msgstr "បានរារាំងការរុករកទៅតំណមិនគួរឱ្យទុកចិត្ត"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "ប្លុក"
@@ -530,6 +532,10 @@ msgstr "បានផ្លាស់ប្ដូរ"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "បានផ្លាស់ប្ដូរ {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "បានប្ដូរថ្នាក់"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -1022,6 +1028,7 @@ msgstr "ទាញយក"
 msgid "Download failed"
 msgstr "ការទាញយកបានបរាជ័យ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "ស្ទួន"
@@ -1435,6 +1442,7 @@ msgstr "ភ្លឺ"
 msgid "Link"
 msgstr "តំណ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "តំណ"
@@ -1565,10 +1573,6 @@ msgstr "ជម្រើសច្រើនទៀត"
 msgid "Moved"
 msgstr "បានផ្លាស់ទី"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "បានផ្លាស់ទី {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1633,7 @@ msgstr "ខែក្រោយ"
 msgid "Next year"
 msgstr "ឆ្នាំក្រោយ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -2014,6 +2019,7 @@ msgstr "កំពុងបញ្ជូនបន្តទៅការចូល។
 msgid "Reduce interest"
 msgstr "កាត់បន្ថយចំណាប់អារម្មណ៍"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "ទាក់ទង"
@@ -2550,6 +2556,10 @@ msgstr "សំណើច្រើនពេក"
 msgid "Top"
 msgstr "កំពូល"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "កម្រិតកំពូល"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "បានលុបឆានែល \"{track}\""
@@ -2631,6 +2641,11 @@ msgid "United States"
 msgstr "សហរដ្ឋអាមេរិក"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2782,6 +2797,7 @@ msgstr "ថ្ងៃពុធ"
 msgid "Year"
 msgstr "ឆ្នាំ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"
