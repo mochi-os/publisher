@@ -47,11 +47,6 @@ msgstr "(أنت)"
 msgid "[not set]"
 msgstr "[غير محدد]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, zero {# نسخة} one {نسخة واحدة} two {نسختان} few {# نسخ} many {# نسخة} other {# نسخة}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, zero {# محدد} one {# محدد} two {# محدد} few {# �
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, zero {+# متداخل} one {+# متداخل} two {+# متداخلان} few {+# متداخلة} many {+# متداخلًا} other {+# متداخل}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} متاح"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "السماح لأي شخص بالبحث عن {entityLabel}"
 msgid "Allow sort by"
 msgstr "السماح بالترتيب حسب"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "انشر أيضًا على"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "حدث خطأ"
@@ -424,6 +419,7 @@ msgstr "الملف الثنائي غير معروض"
 msgid "Block {name}"
 msgstr "حظر {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "محظور بواسطة"
 msgid "Blocked navigation to untrusted link"
 msgstr "تم حظر الانتقال إلى رابط غير موثوق"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "يحظر"
@@ -530,6 +527,10 @@ msgstr "تم التغيير"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "تم تغيير {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "تم تغيير الفئة"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "تم النسخ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "تم النسخ إلى الحافظة"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "النسخ المنشورة هناك: {0}. وتبقى ما لم تحذفها."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "النسخ المنشورة هناك: {0}. وتبقى ما لم تحذف
 msgid "Copy"
 msgstr "نسخ"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "انسخ هذا الرابط والصقه في صفحة التطبيقات على خادم Mochi الخاص بك للتثبيت."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "تعذّر حذف النسخ"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "تعذّر تحميل هذا المستند. يرجى المحاولة مرة أخرى لاحقاً."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "تعذّر حفظ الحسابات"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "حذف العمود"
 msgid "Delete comment"
 msgstr "حذف التعليق"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "حذف النسخ"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "حذف الحقل"
@@ -910,11 +899,6 @@ msgstr "حذف الخيار"
 msgid "Delete option {0}"
 msgstr "حذف الخيار {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "حذف النسخ على {0}؟"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "حذف المسار"
@@ -930,11 +914,6 @@ msgstr "احذف حسابك من الخادم القديم"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "تم الحذف"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "تم حذف {0} من النسخ"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "تنزيل"
 msgid "Download failed"
 msgstr "فشل التنزيل"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "يكرر"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "فشل إضافة الحساب"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "فشل إنشاء التطبيق"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "فشل إنشاء الرابط"
 
@@ -1402,10 +1383,6 @@ msgstr "تفاصيل العنصر"
 msgid "Just now"
 msgstr "الآن"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "إبقاء"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "اختصارات لوحة المفاتيح"
@@ -1431,10 +1408,7 @@ msgstr "الحروف والأرقام والمسافات والشرطات وال
 msgid "Light"
 msgstr "فاتح"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "رابط"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "الروابط"
@@ -1565,10 +1539,6 @@ msgstr "خيارات أخرى"
 msgid "Moved"
 msgstr "تم النقل"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "تم نقل {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "الشهر التالي"
 msgid "Next year"
 msgstr "السنة التالية"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "لم يتم العثور على مستخدمين"
 msgid "No version"
 msgstr "لا يوجد إصدار"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "لا توجد إصدارات"
 
@@ -1900,6 +1871,10 @@ msgstr "يرجى المحاولة مرة أخرى."
 msgid "Please wait a moment and try again."
 msgstr "يرجى الانتظار قليلاً ثم إعادة المحاولة."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "النشر في تغذية"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "المنشورات"
@@ -1951,16 +1926,6 @@ msgstr "الخصائص"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "عام"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "النشر إلى"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "النشر إلى {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "جاري إعادة التوجيه إلى تسجيل الدخول."
 msgid "Reduce interest"
 msgstr "تقليل الاهتمام"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "متعلق بـ"
@@ -2289,6 +2255,10 @@ msgstr "إرسال مرة أخرى"
 msgid "Send email"
 msgstr "إرسال بريد إلكتروني"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "الإرسال في محادثة"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "الإعدادات"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "مشاركة"
 
@@ -2554,6 +2526,10 @@ msgstr "طلبات كثيرة جدًا"
 msgid "Top"
 msgstr "الأعلى تقييمًا"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "المستوى الأعلى"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "تم حذف المسار \"{track}\""
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "الولايات المتحدة"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "تقدّم الرفع"
 msgid "Upload version"
 msgstr "رفع الإصدار"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "ارفع أول بناء لك"
 
@@ -2725,7 +2706,7 @@ msgstr "التحقق من عنوان البريد الإلكتروني"
 msgid "Version {0} uploaded"
 msgstr "تم رفع الإصدار {0}"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "سجل الإصدارات"
 
@@ -2786,6 +2767,7 @@ msgstr "الأربعاء"
 msgid "Year"
 msgstr "السنة"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

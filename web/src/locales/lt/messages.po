@@ -47,11 +47,6 @@ msgstr "(jūs)"
 msgid "[not set]"
 msgstr "[nenustatyta]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopija} few {# kopijos} many {# kopijos} other {# kopijų}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# pasirinktas} few {# pasirinkti} many {# pasirinktų} 
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# įdėtas} few {+# įdėti} many {+# įdėto} other {+# įdėtų}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} jau pasiekiama"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Leisti visiems ieškoti: {entityLabel}"
 msgid "Allow sort by"
 msgstr "Leisti rūšiuoti pagal"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Taip pat skelbti į"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Įvyko klaida"
@@ -424,6 +419,7 @@ msgstr "Dvejetainis failas nerodomas"
 msgid "Block {name}"
 msgstr "Blokuoti {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Užblokuota dėl"
 msgid "Blocked navigation to untrusted link"
 msgstr "Užblokuota navigacija į nepatikimą nuorodą"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blokai"
@@ -530,6 +527,10 @@ msgstr "Pakeista"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} pakeista"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Klasė pakeista"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Nukopijuota"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Nukopijuota į iškarpinę"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Ten paskelbtų kopijų: {0}. Jos liks, nebent jas ištrinsite."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "Ten paskelbtų kopijų: {0}. Jos liks, nebent jas ištrinsite."
 msgid "Copy"
 msgstr "Kopijuoti"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Kopijuoti nuorodą"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Nukopijuokite šią nuorodą ir įklijuokite ją į savo Mochi serverio Programėlių puslapį, kad įdiegtumėte."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Nepavyko ištrinti kopijų"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Nepavyko įkelti šio dokumento. Pabandykite dar kartą vėliau."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Nepavyko išsaugoti paskyrų"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Ištrinti stulpelį"
 msgid "Delete comment"
 msgstr "Ištrinti komentarą"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Ištrinti kopijas"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Ištrinti lauką"
@@ -910,11 +899,6 @@ msgstr "Ištrinti parinktį"
 msgid "Delete option {0}"
 msgstr "Ištrinti parinktį {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Ištrinti kopijas iš {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Ištrinti kanalą"
@@ -930,11 +914,6 @@ msgstr "Ištrinkite paskyrą senajame serveryje"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Ištrinta"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Ištrinta kopijų: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Atsisiųsti"
 msgid "Download failed"
 msgstr "Atsisiųsti nepavyko"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Dublikatai"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Nepavyko pridėti paskyros"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Nepavyko sukurti programėlės"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Nepavyko sukurti nuorodos"
 
@@ -1402,10 +1383,6 @@ msgstr "Elemento informacija"
 msgid "Just now"
 msgstr "Ką tik"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Palikti"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Klaviatūros sparčiosios klavišų kombinacijos"
@@ -1431,10 +1408,7 @@ msgstr "Tik raidės, skaičiai, tarpai, brūkšneliai ir pasvirieji brūkšniai"
 msgid "Light"
 msgstr "Šviesi"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Nuoroda"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Nuorodos"
@@ -1565,10 +1539,6 @@ msgstr "Daugiau parinkčių"
 msgid "Moved"
 msgstr "Perkelta"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} perkelta"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Kitas mėnuo"
 msgid "Next year"
 msgstr "Kiti metai"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Vartotojų nerasta"
 msgid "No version"
 msgstr "Be versijos"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Versijų nėra"
 
@@ -1900,6 +1871,10 @@ msgstr "Bandykite dar kartą."
 msgid "Please wait a moment and try again."
 msgstr "Palaukite šiek tiek ir bandykite dar kartą."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Paskelbti sraute"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Įrašai"
@@ -1951,16 +1926,6 @@ msgstr "Savybės"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Viešas"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Skelbti į"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Skelbti į {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Peradresuojama į prisijungimą."
 msgid "Reduce interest"
 msgstr "Sumažinti susidomėjimą"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Susiję"
@@ -2289,6 +2255,10 @@ msgstr "Siųsti dar kartą"
 msgid "Send email"
 msgstr "Siųsti el. laišką"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Siųsti pokalbyje"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Nustatymai"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Bendrinti"
 
@@ -2554,6 +2526,10 @@ msgstr "Per daug užklausų"
 msgid "Top"
 msgstr "Geriausia"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Aukščiausias lygis"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "Kanalas „{track}“ ištrintas"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "Jungtinės Valstijos"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Įkėlimo eiga"
 msgid "Upload version"
 msgstr "Įkelti versiją"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Įkelkite savo pirmą build"
 
@@ -2725,7 +2706,7 @@ msgstr "Patvirtinti el. pašto adresą"
 msgid "Version {0} uploaded"
 msgstr "Versija {0} įkelta"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Versijų istorija"
 
@@ -2786,6 +2767,7 @@ msgstr "Trečiadienis"
 msgid "Year"
 msgstr "Metai"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

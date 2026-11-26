@@ -47,11 +47,6 @@ msgstr "(თქვენ)"
 msgid "[not set]"
 msgstr "[არ არის მითითებული]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# ასლი} other {# ასლი}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# მონიშნული} other {# მონიშ
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ჩადგმული} other {+# ჩადგმული}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} ხელმისაწვდომია"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "ყველას შეეძლოს მოძებნოს {entit
 msgid "Allow sort by"
 msgstr "დახარისხების დაშვება"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "ასევე გამოქვეყნდეს"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "მოხდა შეცდომა"
@@ -424,6 +419,7 @@ msgstr "ორობითი ფაილი არ არის ნაჩვ�
 msgid "Block {name}"
 msgstr "{name}-ის დაბლოკვა"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "დაბლოკილია"
 msgid "Blocked navigation to untrusted link"
 msgstr "დაბლოკილია უსანდო ბმულზე ნავიგაცია"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "ბლოკები"
@@ -530,6 +527,10 @@ msgstr "შეიცვალა"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "შეიცვალა {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "კლასი შეიცვალა"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "დაკოპირდა"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ბუფერში დაკოპირდა"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "იქ გამოქვეყნებული ასლები: {0}. ისინი დარჩება, თუ არ წაშლით."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "იქ გამოქვეყნებული ასლები: {0
 msgid "Copy"
 msgstr "კოპირება"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "ბმულის კოპირება"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "დააკოპირეთ ეს ბმული და ჩასვით თქვენი Mochi სერვერის აპები გვერდზე დასაყენებლად."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "ასლების წაშლა ვერ მოხერხდა"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "ამ დოკუმენტის ჩატვირთვა ვერ მოხერხდა. სცადეთ მოგვიანებით."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "ანგარიშების შენახვა ვერ მოხერხდა"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "სვეტის წაშლა"
 msgid "Delete comment"
 msgstr "კომენტარის წაშლა"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "ასლების წაშლა"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "ველის წაშლა"
@@ -910,11 +899,6 @@ msgstr "ვარიანტის წაშლა"
 msgid "Delete option {0}"
 msgstr "ვარიანტის წაშლა {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "წაიშალოს ასლები {0}-ზე?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "არხის წაშლა"
@@ -930,11 +914,6 @@ msgstr "წაშალეთ თქვენი ანგარიში ძვ
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "წაიშალა"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "წაიშალა {0} ასლი"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "ჩამოტვირთვა"
 msgid "Download failed"
 msgstr "ჩამოტვირთვა ვერ მოხერხდა"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "დუბლიკატები"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "ანგარიშის დამატება ვერ მოხერხდა"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "აპლიკაციის შექმნა ვერ მოხერხდა"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ბმულის შექმნა ვერ მოხერხდა"
 
@@ -1402,10 +1383,6 @@ msgstr "ელემენტის დეტალები"
 msgid "Just now"
 msgstr "ახლახან"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "შენარჩუნება"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "კლავიატურის მალსახმობები"
@@ -1431,10 +1408,7 @@ msgstr "მხოლოდ ასოები, ციფრები, ჰარ�
 msgid "Light"
 msgstr "ღია"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "ბმული"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "ბმულები"
@@ -1565,10 +1539,6 @@ msgstr "მეტი ვარიანტი"
 msgid "Moved"
 msgstr "გადაადგილდა"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "გადაადგილდა {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "შემდეგი თვე"
 msgid "Next year"
 msgstr "შემდეგი წელი"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "მომხმარებლები ვერ მოიძებნ�
 msgid "No version"
 msgstr "ვერსია არ არის"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "ვერსიები არ არის"
 
@@ -1900,6 +1871,10 @@ msgstr "გთხოვთ, კიდევ სცადეთ."
 msgid "Please wait a moment and try again."
 msgstr "გთხოვთ, ცოტა ხნით მოიცადოთ და ხელახლა სცადოთ."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "არხში გამოქვეყნება"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "პოსტები"
@@ -1951,16 +1926,6 @@ msgstr "თვისებები"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "საჯარო"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "სად გამოქვეყნდეს"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "გამოქვეყნება {0}-ზე"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "შესვლის გვერდზე გადამისამ�
 msgid "Reduce interest"
 msgstr "ინტერესის შემცირება"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "ეხება"
@@ -2289,6 +2255,10 @@ msgstr "თავიდან გაგზავნა"
 msgid "Send email"
 msgstr "ელფოსტის გაგზავნა"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "ჩატში გაგზავნა"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "პარამეტრები"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "გაზიარება"
 
@@ -2554,6 +2526,10 @@ msgstr "ზედმეტად ბევრი მოთხოვნა"
 msgid "Top"
 msgstr "საუკეთესო"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "ზედა დონე"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "არხი „{track}“ წაიშალა"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "შეერთებული შტატები"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "ატვირთვის მიმდინარეობა"
 msgid "Upload version"
 msgstr "ვერსიის ატვირთვა"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "ატვირთეთ თქვენი პირველი ბილდი"
 
@@ -2725,7 +2706,7 @@ msgstr "ელფოსტის მისამართის დადას�
 msgid "Version {0} uploaded"
 msgstr "ვერსია {0} ატვირთულია"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "ვერსიების ისტორია"
 
@@ -2786,6 +2767,7 @@ msgstr "ოთხშაბათი"
 msgid "Year"
 msgstr "წელი"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

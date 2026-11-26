@@ -47,11 +47,6 @@ msgstr "(вы)"
 msgid "[not set]"
 msgstr "[не задано]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# копия} few {# копии} many {# копий} other {# копии}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# выбран} few {# выбрано} many {# выбр
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# вложенный} few {+# вложенных} many {+# вложенных} other {+# вложенных}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} доступен"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Разрешить всем искать {entityLabel}"
 msgid "Allow sort by"
 msgstr "Разрешить сортировку по"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Опубликовать также в"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Произошла ошибка"
@@ -424,6 +419,7 @@ msgstr "Двоичный файл не отображается"
 msgid "Block {name}"
 msgstr "Заблокировать {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Блокируется"
 msgid "Blocked navigation to untrusted link"
 msgstr "Заблокирован переход по недоверенной ссылке"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Блокирует"
@@ -530,6 +527,10 @@ msgstr "Изменено"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Изменено {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Класс изменён"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Скопировано"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Скопировано в буфер обмена"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Копий, опубликованных там: {0}. Они останутся, если вы их не удалите."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "Копий, опубликованных там: {0}. Они остан�
 msgid "Copy"
 msgstr "Копировать"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Копировать ссылку"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Скопируйте эту ссылку и вставьте её на страницу Приложения вашего сервера Mochi, чтобы установить."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Не удалось удалить копии"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Не удалось загрузить этот документ. Пожалуйста, попробуйте позже."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Не удалось сохранить аккаунты"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Удалить колонку"
 msgid "Delete comment"
 msgstr "Удалить комментарий"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Удалить копии"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Удалить поле"
@@ -910,11 +899,6 @@ msgstr "Удалить вариант"
 msgid "Delete option {0}"
 msgstr "Удалить вариант {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Удалить копии в аккаунте {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Удалить канал"
@@ -930,11 +914,6 @@ msgstr "Удалите свой аккаунт на старом сервере"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Удалено"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Удалено копий: {0}"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Скачать"
 msgid "Download failed"
 msgstr "Не удалось скачать"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Дублирует"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Не удалось добавить аккаунт"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Не удалось создать приложение"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Не удалось создать ссылку"
 
@@ -1402,10 +1383,6 @@ msgstr "Сведения об элементе"
 msgid "Just now"
 msgstr "Только что"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Оставить"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Сочетания клавиш"
@@ -1431,10 +1408,7 @@ msgstr "Только буквы, цифры, пробелы, дефисы и к�
 msgid "Light"
 msgstr "Светлая"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Ссылка"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Ссылки"
@@ -1565,10 +1539,6 @@ msgstr "Больше параметров"
 msgid "Moved"
 msgstr "Перемещено"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Перемещено {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Следующий месяц"
 msgid "Next year"
 msgstr "Следующий год"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Пользователи не найдены"
 msgid "No version"
 msgstr "Нет версии"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Нет версий"
 
@@ -1900,6 +1871,10 @@ msgstr "Попробуйте ещё раз."
 msgid "Please wait a moment and try again."
 msgstr "Подождите немного и повторите попытку."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Опубликовать в ленте"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Публикации"
@@ -1951,16 +1926,6 @@ msgstr "Свойства"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Публичный"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Публиковать в"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Публиковать в {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Перенаправление на страницу входа."
 msgid "Reduce interest"
 msgstr "Снизить интерес"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Связано с"
@@ -2289,6 +2255,10 @@ msgstr "Отправить ещё раз"
 msgid "Send email"
 msgstr "Отправить письмо"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Отправить в чат"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Настройки"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Поделиться"
 
@@ -2554,6 +2526,10 @@ msgstr "Слишком много запросов"
 msgid "Top"
 msgstr "Лучшее"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Верхний уровень"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "Канал «{track}» удалён"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "США"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Ход загрузки"
 msgid "Upload version"
 msgstr "Загрузить версию"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Загрузите свою первую сборку"
 
@@ -2725,7 +2706,7 @@ msgstr "Подтвердить адрес email"
 msgid "Version {0} uploaded"
 msgstr "Версия {0} загружена"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "История версий"
 
@@ -2786,6 +2767,7 @@ msgstr "Среда"
 msgid "Year"
 msgstr "Год"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

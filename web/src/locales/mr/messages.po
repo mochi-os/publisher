@@ -47,11 +47,6 @@ msgstr "(तुम्ही)"
 msgid "[not set]"
 msgstr "[सेट नाही]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# प्रत} other {# प्रती}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# निवडले} other {# निवडले}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# अंतर्भूत} other {+# अंतर्भूत}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} उपलब्ध आहे"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "कोणालाही {entityLabel} शोधण्याची प�
 msgid "Allow sort by"
 msgstr "द्वारे क्रमवारी लावण्याची परवानगी द्या"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "येथेही प्रकाशित करा"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "त्रुटी आली"
@@ -424,6 +419,7 @@ msgstr "बायनरी फाइल दाखवलेली नाही"
 msgid "Block {name}"
 msgstr "{name} ला ब्लॉक करा"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "द्वारे ब्लॉक केले"
 msgid "Blocked navigation to untrusted link"
 msgstr "अविश्वसनीय लिंकवर नेव्हिगेशन रोखले"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "ब्लॉक करते"
@@ -530,6 +527,10 @@ msgstr "बदलले"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} बदलले"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "वर्ग बदलला"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "कॉपी केले"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "क्लिपबोर्डवर कॉपी केले"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "तेथे प्रकाशित प्रती: {0}. तुम्ही हटवल्याशिवाय त्या तशाच राहतील."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "तेथे प्रकाशित प्रती: {0}. तुम्
 msgid "Copy"
 msgstr "कॉपी करा"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "लिंक कॉपी करा"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "ही लिंक कॉपी करा आणि इन्स्टॉल करण्यासाठी आपल्या Mochi सर्व्हरच्या ॲप्स पृष्ठावर पेस्ट करा."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "प्रती हटवता आल्या नाहीत"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "हा दस्तऐवज लोड करता आला नाही. कृपया नंतर पुन्हा प्रयत्न करा."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "खाती जतन करता आली नाहीत"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "कॉलम हटवा"
 msgid "Delete comment"
 msgstr "टिप्पणी हटवा"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "प्रती हटवा"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "फील्ड हटवा"
@@ -910,11 +899,6 @@ msgstr "पर्याय हटवा"
 msgid "Delete option {0}"
 msgstr "पर्याय {0} हटवा"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} वरील प्रती हटवायच्या?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "चॅनेल हटवा"
@@ -930,11 +914,6 @@ msgstr "जुन्या सर्व्हरवरील तुमचे ख
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "हटवले"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} प्रती हटवल्या"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "डाउनलोड"
 msgid "Download failed"
 msgstr "डाउनलोड अयशस्वी"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "डुप्लिकेट करते"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "खाते जोडण्यात अयशस्वी"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "अ‍ॅप तयार करण्यात अयशस्वी"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "लिंक तयार करण्यात अयशस्वी"
 
@@ -1402,10 +1383,6 @@ msgstr "आयटम तपशील"
 msgid "Just now"
 msgstr "आत्ताच"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "ठेवा"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "कीबोर्ड शॉर्टकट"
@@ -1431,10 +1408,7 @@ msgstr "फक्त अक्षरे, अंक, मोकळ्या जा
 msgid "Light"
 msgstr "हलके"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "दुवा"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "लिंक्स"
@@ -1565,10 +1539,6 @@ msgstr "अधिक पर्याय"
 msgid "Moved"
 msgstr "हलवले"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} हलवले"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "पुढील महिना"
 msgid "Next year"
 msgstr "पुढील वर्ष"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "वापरकर्ते सापडले नाहीत"
 msgid "No version"
 msgstr "आवृत्ती नाही"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "आवृत्त्या नाहीत"
 
@@ -1900,6 +1871,10 @@ msgstr "कृपया पुन्हा प्रयत्न करा."
 msgid "Please wait a moment and try again."
 msgstr "कृपया थोडा वेळ थांबा आणि पुन्हा प्रयत्न करा."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "फीडवर पोस्ट करा"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "पोस्ट्स"
@@ -1951,16 +1926,6 @@ msgstr "गुणधर्म"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "सार्वजनिक"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "येथे प्रकाशित करा"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} वर प्रकाशित करा"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "लॉगिनवर रीडायरेक्ट करत आहे
 msgid "Reduce interest"
 msgstr "स्वारस्य कमी करा"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "संबंधित"
@@ -2289,6 +2255,10 @@ msgstr "पुन्हा पाठवा"
 msgid "Send email"
 msgstr "ईमेल पाठवा"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "चॅटमध्ये पाठवा"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "सेटिंग्ज"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "शेअर करा"
 
@@ -2554,6 +2526,10 @@ msgstr "खूप जास्त विनंत्या"
 msgid "Top"
 msgstr "सर्वोत्तम"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "वरचा स्तर"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "चॅनेल \"{track}\" हटवले"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "युनायटेड स्टेट्स"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "अपलोड प्रगती"
 msgid "Upload version"
 msgstr "आवृत्ती अपलोड करा"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "तुमचे पहिले बिल्ड अपलोड करा"
 
@@ -2725,7 +2706,7 @@ msgstr "ईमेल पत्ता पडताळा"
 msgid "Version {0} uploaded"
 msgstr "आवृत्ती {0} अपलोड झाली"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "आवृत्ती इतिहास"
 
@@ -2786,6 +2767,7 @@ msgstr "बुधवार"
 msgid "Year"
 msgstr "वर्ष"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

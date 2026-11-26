@@ -47,11 +47,6 @@ msgstr "(εσείς)"
 msgid "[not set]"
 msgstr "[χωρίς ορισμό]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# αντίγραφο} other {# αντίγραφα}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# επιλεγμένο} other {# επιλεγμένα}}
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ένθετο} other {+# ένθετα}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "Το {app} {version} είναι διαθέσιμο"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Να επιτρέπεται σε οποιονδήποτε η αναζή�
 msgid "Allow sort by"
 msgstr "Να επιτρέπεται η ταξινόμηση κατά"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Δημοσίευση και σε"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Παρουσιάστηκε σφάλμα"
@@ -424,6 +419,7 @@ msgstr "Το δυαδικό αρχείο δεν εμφανίζεται"
 msgid "Block {name}"
 msgstr "Αποκλεισμός {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Αποκλείεται από"
 msgid "Blocked navigation to untrusted link"
 msgstr "Αποκλείστηκε η πλοήγηση σε μη αξιόπιστο σύνδεσμο"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Αποκλείει"
@@ -530,6 +527,10 @@ msgstr "Άλλαξε"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "Άλλαξε {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Η κλάση άλλαξε"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Αντιγράφηκε"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Αντιγράφηκε στο πρόχειρο"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Αντίγραφα που δημοσιεύτηκαν εκεί: {0}. Παραμένουν εκτός αν τα διαγράψετε."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "Αντίγραφα που δημοσιεύτηκαν εκεί: {0}. Πα
 msgid "Copy"
 msgstr "Αντιγραφή"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Αντιγραφή συνδέσμου"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Αντιγράψτε αυτόν τον σύνδεσμο και επικολλήστε τον στη σελίδα Εφαρμογές του διακομιστή Mochi σας για να την εγκαταστήσετε."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Δεν ήταν δυνατή η διαγραφή των αντιγράφων"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Δεν ήταν δυνατή η φόρτωση αυτού του εγγράφου. Παρακαλώ δοκιμάστε ξανά αργότερα."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Δεν ήταν δυνατή η αποθήκευση των λογαριασμών"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Διαγραφή στήλης"
 msgid "Delete comment"
 msgstr "Διαγραφή σχολίου"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Διαγραφή αντιγράφων"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Διαγραφή πεδίου"
@@ -910,11 +899,6 @@ msgstr "Διαγραφή επιλογής"
 msgid "Delete option {0}"
 msgstr "Διαγραφή επιλογής {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Διαγραφή των αντιγράφων στο {0};"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Διαγραφή καναλιού"
@@ -930,11 +914,6 @@ msgstr "Διαγράψτε τον λογαριασμό σας στον παλι�
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Διαγράφηκε"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Διαγράφηκαν {0} αντίγραφα"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Λήψη"
 msgid "Download failed"
 msgstr "Η λήψη απέτυχε"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Διπλότυπο"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Αποτυχία προσθήκης λογαριασμού"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Αποτυχία δημιουργίας εφαρμογής"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Αποτυχία δημιουργίας συνδέσμου"
 
@@ -1402,10 +1383,6 @@ msgstr "Λεπτομέρειες στοιχείου"
 msgid "Just now"
 msgstr "Μόλις τώρα"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Διατήρηση"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Συντομεύσεις πληκτρολογίου"
@@ -1431,10 +1408,7 @@ msgstr "Μόνο γράμματα, αριθμοί, κενά, παύλες και
 msgid "Light"
 msgstr "Φωτεινό"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Σύνδεσμος"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Σύνδεσμοι"
@@ -1565,10 +1539,6 @@ msgstr "Περισσότερες επιλογές"
 msgid "Moved"
 msgstr "Μετακινήθηκε"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "Μετακινήθηκε {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Επόμενος μήνας"
 msgid "Next year"
 msgstr "Επόμενο έτος"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Δεν βρέθηκαν χρήστες"
 msgid "No version"
 msgstr "Χωρίς έκδοση"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Χωρίς εκδόσεις"
 
@@ -1900,6 +1871,10 @@ msgstr "Δοκιμάστε ξανά."
 msgid "Please wait a moment and try again."
 msgstr "Περιμένετε λίγο και δοκιμάστε ξανά."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Ανάρτηση σε ροή"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Αναρτήσεις"
@@ -1951,16 +1926,6 @@ msgstr "Ιδιότητες"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Δημόσιο"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Δημοσίευση σε"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Δημοσίευση στο {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Ανακατεύθυνση στη σύνδεση."
 msgid "Reduce interest"
 msgstr "Μείωση ενδιαφέροντος"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Σχετίζεται"
@@ -2289,6 +2255,10 @@ msgstr "Αποστολή ξανά"
 msgid "Send email"
 msgstr "Αποστολή email"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Αποστολή σε συνομιλία"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Ρυθμίσεις"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Κοινοποίηση"
 
@@ -2554,6 +2526,10 @@ msgstr "Πάρα πολλά αιτήματα"
 msgid "Top"
 msgstr "Κορυφαία"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Ανώτατο επίπεδο"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "Το κανάλι «{track}» διαγράφηκε"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "Ηνωμένες Πολιτείες"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Πρόοδος μεταφόρτωσης"
 msgid "Upload version"
 msgstr "Αποστολή έκδοσης"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Μεταφορτώστε το πρώτο σας build"
 
@@ -2725,7 +2706,7 @@ msgstr "Επαλήθευση διεύθυνσης email"
 msgid "Version {0} uploaded"
 msgstr "Η έκδοση {0} μεταφορτώθηκε"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Ιστορικό εκδόσεων"
 
@@ -2786,6 +2767,7 @@ msgstr "Τετάρτη"
 msgid "Year"
 msgstr "Έτος"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

@@ -47,11 +47,6 @@ msgstr "(ati)"
 msgid "[not set]"
 msgstr "[hin qindoofne]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {garagalcha #} other {garagalchoota #}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# filatame} other {# filataman}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# keessa} other {+# keessa}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} jira"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Namni kamiyyuu {entityLabel} akka barbaadu hayyami"
 msgid "Allow sort by"
 msgstr "Akkaataa kana taasifachuu hayyami"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Akkasumas maxxansi"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Dogoggorri uumame"
@@ -424,6 +419,7 @@ msgstr "Faayiliin baayinarii hin mul'ifamne"
 msgid "Block {name}"
 msgstr "{name} ugguri"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Kan dhorkame"
 msgid "Blocked navigation to untrusted link"
 msgstr "Karaa hin amanamne irraa qajeelfamni dhorkame"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Bloka"
@@ -530,6 +527,10 @@ msgstr "Jijjiirameera"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} jijjiirameera"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Kilaasiin jijjiirameera"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Garagalfame"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Garagalfamee gara saanduqa garagalchaa"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Garagalchoota achitti maxxanfaman: {0}. Yoo ati hin haqiin achuma turu."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "Garagalchoota achitti maxxanfaman: {0}. Yoo ati hin haqiin achuma turu."
 msgid "Copy"
 msgstr "Garagalchi"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Hidhaa garagalchi"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Hidhata kana koppii godhi, hidhuuf fuula Appiilee sarvarii Mochi keetiitti maxxansi."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Garagalchoota haquu hin dandeenye"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Galmee kana fe'uu hin dandeenye. Booda yaali."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Akkaawuntiiwwan olkaa'uu hin dandeenye"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Tarjaa haqi"
 msgid "Delete comment"
 msgstr "Yaada haqi"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Garagalchoota haqi"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Dirree haqi"
@@ -910,11 +899,6 @@ msgstr "Filannoo haqi"
 msgid "Delete option {0}"
 msgstr "Filannoo {0} haqi"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Garagalchoota {0} irra jiran haqxaa?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Chaanaalii haqi"
@@ -930,11 +914,6 @@ msgstr "Akkaawuntii kee sarvaraa durii irraa haqi"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Haqameera"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "Garagalchoonni {0} haqamaniiru"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Buufadhu"
 msgid "Download failed"
 msgstr "Buufachuun hin milkoofne"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Lameetfamtoota"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Akkaawuntii dabaluu hin dandeenye"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Appii uumuu hin dandeenye"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Hidhaa uumuu hin dandeenye"
 
@@ -1402,10 +1383,6 @@ msgstr "Bal'ina wantichaa"
 msgid "Just now"
 msgstr "Amma"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Qabadhu"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Karoora keyboardii"
@@ -1431,10 +1408,7 @@ msgstr "Qubee, lakkoofsa, iddoo duwwaa, sarara gabaabaa fi sarara dabaa qofa"
 msgid "Light"
 msgstr "Ifaa"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Hidhaa"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Hidhaalee"
@@ -1565,10 +1539,6 @@ msgstr "Filannoo dabalataa"
 msgid "Moved"
 msgstr "Sochoofameera"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} sochoofameera"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Ji'a itti aanu"
 msgid "Next year"
 msgstr "Waggaa itti aanu"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Fayyadamtoonni hin argamne"
 msgid "No version"
 msgstr "Versiin hin jiru"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Versiiwwan hin jiran"
 
@@ -1900,6 +1871,10 @@ msgstr "Maaloo irra deebi'ii yaali."
 msgid "Please wait a moment and try again."
 msgstr "Maaloo yeroo xiqqoo eegiitii irra deebi'ii yaali."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Feed tokkotti maxxansi"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Maxxansoota"
@@ -1951,16 +1926,6 @@ msgstr "Qabeenyaalee"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Ifa"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Bakka maxxansaa"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} irratti maxxansi"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Gara galmeetti deebi'aa jira."
 msgid "Reduce interest"
 msgstr "Dantaa hir'isi"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Walqabata"
@@ -2289,6 +2255,10 @@ msgstr "Ammas erguu"
 msgid "Send email"
 msgstr "Imeelii ergi"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Haasawa keessatti ergi"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Qindaa'inoota"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Qoodi"
 
@@ -2554,6 +2526,10 @@ msgstr "Gaaffiiwwan baay'ee garmalee"
 msgid "Top"
 msgstr "Kan caalan"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Sadarkaa olaanaa"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "Chaanaaliin \"{track}\" haqameera"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "Yunaaytid Isteeths"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Adeemsa fe'umsaa"
 msgid "Upload version"
 msgstr "Versii fe’uu"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Build keessan isa jalqabaa olfe'aa"
 
@@ -2725,7 +2706,7 @@ msgstr "Teessoo iimeelii mirkaneessi"
 msgid "Version {0} uploaded"
 msgstr "Versiin {0} olfe'ameera"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Seenaa versii"
 
@@ -2786,6 +2767,7 @@ msgstr "Roobii"
 msgid "Year"
 msgstr "Waggaa"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

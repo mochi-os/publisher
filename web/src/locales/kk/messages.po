@@ -47,11 +47,6 @@ msgstr "(сіз)"
 msgid "[not set]"
 msgstr "[орнатылмаған]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# көшірме} other {# көшірме}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# таңдалды} other {# таңдалды}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# кірістірілген} other {+# кірістірілген}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} қолжетімді"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Кез келген адам {entityLabel} іздей алсын"
 msgid "Allow sort by"
 msgstr "Сұрыптауға рұқсат ету"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Сондай-ақ жариялау"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Қате орын алды"
@@ -424,6 +419,7 @@ msgstr "Екілік файл көрсетілмейді"
 msgid "Block {name}"
 msgstr "{name} бұғаттау"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Бөгелді"
 msgid "Blocked navigation to untrusted link"
 msgstr "Сенімсіз сілтемеге өту бөгелді"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Бөгейді"
@@ -530,6 +527,10 @@ msgstr "Өзгертілді"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} өзгертілді"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Сынып өзгертілді"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Көшірілді"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Алмасу буферіне көшірілді"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Онда жарияланған көшірмелер: {0}. Оларды жоймасаңыз, сақталып қалады."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "Онда жарияланған көшірмелер: {0}. Оларды 
 msgid "Copy"
 msgstr "Көшіру"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Сілтемені көшіру"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Орнату үшін осы сілтемені көшіріп, Mochi серверіңіздің Қолданбалар бетіне қойыңыз."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Көшірмелерді жою мүмкін болмады"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Бұл құжатты жүктеу мүмкін болмады. Кейінірек қайталап көріңіз."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Тіркелгілерді сақтау мүмкін болмады"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Бағанды жою"
 msgid "Delete comment"
 msgstr "Пікірді жою"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Көшірмелерді жою"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Өрісті жою"
@@ -910,11 +899,6 @@ msgstr "Опцияны жою"
 msgid "Delete option {0}"
 msgstr "{0} опциясын жою"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} ішіндегі көшірмелерді жою керек пе?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Арнаны жою"
@@ -930,11 +914,6 @@ msgstr "Ескі серверден тіркелгіңізді жойыңыз"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Жойылды"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} көшірме жойылды"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Жүктеп алу"
 msgid "Download failed"
 msgstr "Жүктеп алу сәтсіз аяқталды"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Қайталанулар"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Тіркелгіні қосу сәтсіз аяқталды"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Қолданба жасау сәтсіз аяқталды"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Сілтеме жасау сәтсіз аяқталды"
 
@@ -1402,10 +1383,6 @@ msgstr "Элемент мәліметтері"
 msgid "Just now"
 msgstr "Дәл қазір"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Сақтап қалу"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Пернелер тіркесімдері"
@@ -1431,10 +1408,7 @@ msgstr "Тек әріптер, сандар, бос орындар, дефист
 msgid "Light"
 msgstr "Ашық"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Сілтеме"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Сілтемелер"
@@ -1565,10 +1539,6 @@ msgstr "Қосымша опциялар"
 msgid "Moved"
 msgstr "Жылжытылды"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} жылжытылды"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Келесі ай"
 msgid "Next year"
 msgstr "Келесі жыл"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Қолданушылар табылмады"
 msgid "No version"
 msgstr "Нұсқа жоқ"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Нұсқалар жоқ"
 
@@ -1900,6 +1871,10 @@ msgstr "Қайталап көріңіз."
 msgid "Please wait a moment and try again."
 msgstr "Сәл күтіп, әрекетті қайталаңыз."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Таспада жариялау"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Жазбалар"
@@ -1951,16 +1926,6 @@ msgstr "Қасиеттер"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Қоғамдық"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Жариялау орны"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Жариялау: {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Кіруге қайта бағыттау."
 msgid "Reduce interest"
 msgstr "Қызығушылықты азайту"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Байланысты"
@@ -2289,6 +2255,10 @@ msgstr "Қайта жіберу"
 msgid "Send email"
 msgstr "Электрондық пошта жіберу"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Чатта жіберу"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Параметрлер"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Бөлісу"
 
@@ -2554,6 +2526,10 @@ msgstr "Сұраулар тым көп"
 msgid "Top"
 msgstr "Үздіктер"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Үстіңгі деңгей"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "\"{track}\" арнасы жойылды"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "Америка Құрама Штаттары"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Жүктеп салу барысы"
 msgid "Upload version"
 msgstr "Нұсқаны жүктеу"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Алғашқы құрастырмаңызды жүктеп салыңыз"
 
@@ -2725,7 +2706,7 @@ msgstr "Электрондық пошта мекенжайын тексеру"
 msgid "Version {0} uploaded"
 msgstr "{0} нұсқасы жүктеп салынды"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Нұсқалар тарихы"
 
@@ -2786,6 +2767,7 @@ msgstr "Сәрсенбі"
 msgid "Year"
 msgstr "Жыл"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

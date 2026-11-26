@@ -47,11 +47,6 @@ msgstr "(juma)"
 msgid "[not set]"
 msgstr "[jan uskuta]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# copia} other {# copianaka}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# ajllita} other {# ajllita}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# manqhankiri} other {+# manqhankiri}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} utjxi"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Khitirus {entityLabel} thaqhaña iyawsaña"
 msgid "Allow sort by"
 msgstr "Akhamat siqichañ iyawsaña"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Ukhamaraki kawkir yatiyaña"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Mä pantjasiwi utjawayi"
@@ -424,6 +419,7 @@ msgstr "Archivo binario janiw uñacht'ayatakiti"
 msgid "Block {name}"
 msgstr "{name} jark'ama"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Jark'iri"
 msgid "Blocked navigation to untrusted link"
 msgstr "Jan iyawsat enlacer mantañ jark'ata"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Jark'i"
@@ -530,6 +527,10 @@ msgstr "Mayjt'ayata"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} mayjt'ayata"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Clase mayjt'ayata"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Copiatawa"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Clipboard-ru copiata"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Ukan yatiyat copianaka: {0}. Jumax jan chhaqtaykasmaxa, ukankaskaniwa."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "Ukan yatiyat copianaka: {0}. Jumax jan chhaqtaykasmaxa, ukankaskaniwa."
 msgid "Copy"
 msgstr "Copiaña"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Enlace copiaña"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Aka enlace copiam ukat instalañatakix Mochi servidoraman Apps laphipar pegam."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Janiw copianak chhaqtayañjamäkiti"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Janiw aka documento apaqañjamäkiti. Qhipat wasitat yant'am."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Janiw cuentanak imañjamäkiti"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Columna chhaqtayaña"
 msgid "Delete comment"
 msgstr "Comentario chhaqtayaña"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Copianak chhaqtayaña"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Campo chhaqtayaña"
@@ -910,11 +899,6 @@ msgstr "Opción chhaqtayaña"
 msgid "Delete option {0}"
 msgstr "Opción {0} chhaqtayaña"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "¿{0} ukan copianak chhaqtayañati?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Canal chhaqtayaña"
@@ -930,11 +914,6 @@ msgstr "Nayra servidoran cuentam chhaqtayaña"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Chhaqtayata"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} copianaka chhaqtayata"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Apaqaña"
 msgid "Download failed"
 msgstr "Apaqañax pantjatawa"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Paypachayatanaka"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Janiw cuenta yapxataña atkiti"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Janiw app lurañ atkiti"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Janiw enlace lurañ atkiti"
 
@@ -1402,10 +1383,6 @@ msgstr "Item detallenaka"
 msgid "Just now"
 msgstr "Jichhaki"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Imaña"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Teclado atajonaka"
@@ -1431,10 +1408,7 @@ msgstr "Qillqanaka, jakhunaka, ch'usanaka, jisk'a chimpunaka ukat k'umu chimpuna
 msgid "Light"
 msgstr "Qhana"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Enlace"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Enlacenaka"
@@ -1565,10 +1539,6 @@ msgstr "Juk'ampi ajlliñanaka"
 msgid "Moved"
 msgstr "Astata"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} astata"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Arkiri phaxsi"
 msgid "Next year"
 msgstr "Arkiri mara"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Apnaqirinak jan jikxatasiti"
 msgid "No version"
 msgstr "Jan versión"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Jan versionanak"
 
@@ -1900,6 +1871,10 @@ msgstr "Wasitat yant'am."
 msgid "Please wait a moment and try again."
 msgstr "Mä juk'a suyt'am, ukat wasitat yant'am."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Mä feed ukar qillqaña"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Qillqatanaka"
@@ -1951,16 +1926,6 @@ msgstr "Propiedadanaka"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Taqiniru"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Kawkir yatiyaña"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0} ukar yatiyaña"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Mantañar apayaskiwa."
 msgid "Reduce interest"
 msgstr "Munaña juk'achaña"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Chikt'ata"
@@ -2289,6 +2255,10 @@ msgstr "Wasitata apayaña"
 msgid "Send email"
 msgstr "Email apayaña"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Mä chat ukar apayaña"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Wakichawinaka"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Compartiña"
 
@@ -2554,6 +2526,10 @@ msgstr "Walja mayiwinaka"
 msgid "Top"
 msgstr "Wali suma"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Patxa nivel"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "\"{track}\" canalax chhaqtayatawa"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "Estados Unidos"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Apkatäwi sarantawi"
 msgid "Upload version"
 msgstr "Versión apkataña"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Nayrïr build apkataña"
 
@@ -2725,7 +2706,7 @@ msgstr "Email dirección chiqanchaña"
 msgid "Version {0} uploaded"
 msgstr "Versión {0} apkatata"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Versión sarawi"
 
@@ -2786,6 +2767,7 @@ msgstr "Miércoles"
 msgid "Year"
 msgstr "Mara"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

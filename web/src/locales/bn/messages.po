@@ -47,11 +47,6 @@ msgstr "(আপনি)"
 msgid "[not set]"
 msgstr "[সেট নয়]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {#টি কপি} other {#টি কপি}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# নির্বাচিত} other {# নির্ব
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# নেস্টেড} other {+# নেস্টেড}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} উপলব্ধ"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "যে কাউকে {entityLabel} খোঁজার অনুমত�
 msgid "Allow sort by"
 msgstr "অনুসারে সাজানো অনুমতি দিন"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "আরও যেখানে প্রকাশ করবে"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "একটি ত্রুটি ঘটেছে"
@@ -424,6 +419,7 @@ msgstr "বাইনারি ফাইল দেখানো হয়নি"
 msgid "Block {name}"
 msgstr "{name}-কে ব্লক করুন"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "ব্লক করেছে"
 msgid "Blocked navigation to untrusted link"
 msgstr "অবিশ্বস্ত লিঙ্কে নেভিগেশন ব্লক করা হয়েছে"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "ব্লক করে"
@@ -530,6 +527,10 @@ msgstr "পরিবর্তন করা হয়েছে"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} পরিবর্তন করা হয়েছে"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "শ্রেণী পরিবর্তন করা হয়েছে"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "কপি করা হয়েছে"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "ক্লিপবোর্ডে কপি করা হয়েছে"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "সেখানে প্রকাশিত কপি: {0}। আপনি না মুছলে সেগুলো থেকে যাবে।"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "সেখানে প্রকাশিত কপি: {0}। আপন�
 msgid "Copy"
 msgstr "কপি করুন"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "লিঙ্ক কপি করুন"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "এই লিঙ্কটি কপি করুন এবং ইনস্টল করতে আপনার Mochi সার্ভারের অ্যাপস পৃষ্ঠায় পেস্ট করুন।"
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "কপিগুলো মোছা যায়নি"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "এই ডকুমেন্টটি লোড করা যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।"
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "অ্যাকাউন্টগুলো সংরক্ষণ করা যায়নি"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "কলাম মুছুন"
 msgid "Delete comment"
 msgstr "মন্তব্য মুছুন"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "কপি মুছুন"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "ফিল্ড মুছুন"
@@ -910,11 +899,6 @@ msgstr "অপশন মুছুন"
 msgid "Delete option {0}"
 msgstr "অপশন {0} মুছুন"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0}-এর কপিগুলো মুছবেন?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "চ্যানেল মুছুন"
@@ -930,11 +914,6 @@ msgstr "পুরানো সার্ভারে আপনার অ্যা
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "মুছে ফেলা হয়েছে"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0}টি কপি মোছা হয়েছে"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "ডাউনলোড করুন"
 msgid "Download failed"
 msgstr "ডাউনলোড ব্যর্থ হয়েছে"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "নকল"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "অ্যাকাউন্ট যোগ করতে ব্যর্থ"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "অ্যাপ তৈরি করতে ব্যর্থ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "লিঙ্ক তৈরি করতে ব্যর্থ"
 
@@ -1402,10 +1383,6 @@ msgstr "আইটেমের বিবরণ"
 msgid "Just now"
 msgstr "এইমাত্র"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "রাখুন"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "কীবোর্ড শর্টকাট"
@@ -1431,10 +1408,7 @@ msgstr "শুধু অক্ষর, সংখ্যা, ফাঁকা জা
 msgid "Light"
 msgstr "হালকা"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "লিঙ্ক"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "লিঙ্কসমূহ"
@@ -1565,10 +1539,6 @@ msgstr "আরও বিকল্প"
 msgid "Moved"
 msgstr "সরানো হয়েছে"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} সরানো হয়েছে"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "পরবর্তী মাস"
 msgid "Next year"
 msgstr "পরবর্তী বছর"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "কোনো ব্যবহারকারী পাওয়া যা
 msgid "No version"
 msgstr "কোনো সংস্করণ নেই"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "কোনো সংস্করণ নেই"
 
@@ -1900,6 +1871,10 @@ msgstr "অনুগ্রহ করে আবার চেষ্টা কর�
 msgid "Please wait a moment and try again."
 msgstr "অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।"
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "ফিডে পোস্ট করুন"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "পোস্টসমূহ"
@@ -1951,16 +1926,6 @@ msgstr "বৈশিষ্ট্য"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "সর্বজনীন"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "যেখানে প্রকাশ করবে"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "{0}-এ প্রকাশ করুন"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "লগইনে রিডাইরেক্ট করা হচ্ছে
 msgid "Reduce interest"
 msgstr "আগ্রহ কমান"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "সম্পর্কিত"
@@ -2289,6 +2255,10 @@ msgstr "আবার পাঠান"
 msgid "Send email"
 msgstr "ইমেইল পাঠান"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "চ্যাটে পাঠান"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "সেটিংস"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "শেয়ার করুন"
 
@@ -2554,6 +2526,10 @@ msgstr "অনেক বেশি অনুরোধ"
 msgid "Top"
 msgstr "সেরা"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "শীর্ষ স্তর"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "চ্যানেল \"{track}\" মুছে ফেলা হয়েছে"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "যুক্তরাষ্ট্র"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "আপলোডের অগ্রগতি"
 msgid "Upload version"
 msgstr "সংস্করণ আপলোড করুন"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "আপনার প্রথম বিল্ড আপলোড করুন"
 
@@ -2725,7 +2706,7 @@ msgstr "ইমেল ঠিকানা যাচাই করুন"
 msgid "Version {0} uploaded"
 msgstr "সংস্করণ {0} আপলোড হয়েছে"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "সংস্করণ ইতিহাস"
 
@@ -2786,6 +2767,7 @@ msgstr "বুধবার"
 msgid "Year"
 msgstr "বছর"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

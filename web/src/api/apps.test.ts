@@ -18,27 +18,17 @@ function sent(): FormData {
   return state.post.mock.calls[0][1] as FormData
 }
 
+// An upload names no accounts on other networks for the release to go to.
 describe('Uploading a version', () => {
   beforeEach(() => {
     state.post.mockReset().mockResolvedValue({ version: '1.0' })
   })
 
-  it("leaves the release's accounts to the app's list when none are named", async () => {
-    await appsApi.uploadVersion('a1', new File(['x'], 'a.zip'), false, false)
+  it('sends no accounts', async () => {
+    await appsApi.uploadVersion('a1', new File(['x'], 'a.zip'), false, false, [
+      'Production',
+    ])
     expect(sent().get('accounts')).toBeNull()
-  })
-
-  it('sends the accounts chosen for the release', async () => {
-    await appsApi.uploadVersion(
-      'a1',
-      new File(['x'], 'a.zip'),
-      false,
-      false,
-      ['Production'],
-      undefined,
-      ['m1']
-    )
-    expect(sent().get('accounts')).toBe('["m1"]')
     expect(sent().get('tracks')).toBe('Production')
   })
 })

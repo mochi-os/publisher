@@ -47,11 +47,6 @@ msgstr "(siz)"
 msgid "[not set]"
 msgstr "[oʻrnatilmagan]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# nusxa} other {# nusxa}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# tanlangan} other {# tanlangan}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# ichki} other {+# ichki}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} mavjud"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Hammaga {entityLabel} qidirishga ruxsat berish"
 msgid "Allow sort by"
 msgstr "Saralashga ruxsat berish"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Shuningdek nashr qilinadigan joylar"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Xatolik yuz berdi"
@@ -424,6 +419,7 @@ msgstr "Ikkilik fayl ko‘rsatilmaydi"
 msgid "Block {name}"
 msgstr "{name}ni bloklash"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Bloklagan"
 msgid "Blocked navigation to untrusted link"
 msgstr "Ishonchsiz havolaga oʻtish bloklandi"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Bloklar"
@@ -530,6 +527,10 @@ msgstr "Oʻzgartirildi"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} oʻzgartirildi"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Sinf oʻzgartirildi"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Nusxalandi"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Buferga nusxalandi"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "U yerda nashr qilingan nusxalar: {0}. Siz oʻchirmaguningizcha ular qoladi."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "U yerda nashr qilingan nusxalar: {0}. Siz oʻchirmaguningizcha ular qola
 msgid "Copy"
 msgstr "Nusxalash"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Havolani nusxalash"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Oʻrnatish uchun ushbu havolani nusxalang va Mochi serveringizning Ilovalar sahifasiga joylashtiring."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Nusxalarni oʻchirib boʻlmadi"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Bu hujjatni yuklab boʻlmadi. Iltimos, keyinroq qayta urinib koʻring."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Hisoblarni saqlab boʻlmadi"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Ustunni oʻchirish"
 msgid "Delete comment"
 msgstr "Izohni oʻchirish"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Nusxalarni oʻchirish"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Maydonni oʻchirish"
@@ -910,11 +899,6 @@ msgstr "Variantni oʻchirish"
 msgid "Delete option {0}"
 msgstr "{0} variantni oʻchirish"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "{0} hisobidagi nusxalar oʻchirilsinmi?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Kanalni oʻchirish"
@@ -930,11 +914,6 @@ msgstr "Eski serverdagi hisobingizni o'chiring"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Oʻchirildi"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} ta nusxa oʻchirildi"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Yuklab olish"
 msgid "Download failed"
 msgstr "Yuklab olib boʻlmadi"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Dublikatlar"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Hisob qoʻshib boʻlmadi"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Ilova yaratib boʻlmadi"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Havola yaratib boʻlmadi"
 
@@ -1402,10 +1383,6 @@ msgstr "Element tafsilotlari"
 msgid "Just now"
 msgstr "Hozirgina"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Saqlab qolish"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Klaviatura yorliqlari"
@@ -1431,10 +1408,7 @@ msgstr "Faqat harflar, raqamlar, boʻshliqlar, defislar va qiya chiziqlar"
 msgid "Light"
 msgstr "Yorugʻ"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Havola"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Havolalar"
@@ -1565,10 +1539,6 @@ msgstr "Boshqa variantlar"
 msgid "Moved"
 msgstr "Koʻchirildi"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} koʻchirildi"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Keyingi oy"
 msgid "Next year"
 msgstr "Keyingi yil"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Foydalanuvchilar topilmadi"
 msgid "No version"
 msgstr "Versiya yoʻq"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Versiyalar yoʻq"
 
@@ -1900,6 +1871,10 @@ msgstr "Iltimos, qayta urinib ko'ring."
 msgid "Please wait a moment and try again."
 msgstr "Biroz kuting va qayta urinib koʻring."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Tasmaga joylash"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Postlar"
@@ -1951,16 +1926,6 @@ msgstr "Xususiyatlar"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Ommaviy"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Nashr qilinadigan joylar"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Nashr qilish: {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Kirish sahifasiga yoʻnaltirilmoqda."
 msgid "Reduce interest"
 msgstr "Qiziqishni kamaytirish"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Aloqador"
@@ -2289,6 +2255,10 @@ msgstr "Qayta yuborish"
 msgid "Send email"
 msgstr "Email yuborish"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Suhbatda yuborish"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Sozlamalar"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Ulashish"
 
@@ -2554,6 +2526,10 @@ msgstr "Juda koʻp soʻrovlar"
 msgid "Top"
 msgstr "Eng yaxshi"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Yuqori daraja"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "\"{track}\" kanali oʻchirildi"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "Amerika Qoʻshma Shtatlari"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Yuklash jarayoni"
 msgid "Upload version"
 msgstr "Versiyani yuklash"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Birinchi buildingizni yuklang"
 
@@ -2725,7 +2706,7 @@ msgstr "Email manzilini tasdiqlash"
 msgid "Version {0} uploaded"
 msgstr "{0} versiyasi yuklandi"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Versiyalar tarixi"
 
@@ -2786,6 +2767,7 @@ msgstr "Chorshanba"
 msgid "Year"
 msgstr "Yil"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

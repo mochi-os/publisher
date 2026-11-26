@@ -47,11 +47,6 @@ msgstr "(דו)"
 msgid "[not set]"
 msgstr "[נישט געשטעלט]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# קאָפּיע} other {# קאָפּיעס}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# אויסגעקליבן} other {# אויסגעקליב
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# אײַנגענעסטיקט} other {+# אײַנגענעסטיקטע}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} איז בנימצא"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "דערלויב יעדן צו זוכן {entityLabel}"
 msgid "Allow sort by"
 msgstr "דערלויבן סאָרטירן לויט"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "אויך פּובליקירן אויף"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "אַ פֿעלער איז פֿאָרגעקומען"
@@ -424,6 +419,7 @@ msgstr "בינארע טעקע ווערט נישט געוויזן"
 msgid "Block {name}"
 msgstr "בלאָקיר {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "געבלאָקירט פֿון"
 msgid "Blocked navigation to untrusted link"
 msgstr "געבלאָקירט נאַוויגאַציע צו אומגעטרויטן לינק"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "בלאָקירט"
@@ -530,6 +527,10 @@ msgstr "געענדערט"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "געענדערט {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "קלאַס געביטן"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "קאָפּירט"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "קאָפּירט צו קליפּברעט"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "קאָפּיעס פּובליקירט דאָרט: {0}. זיי בלײַבן סײַדן איר מעקט זיי אויס."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "קאָפּיעס פּובליקירט דאָרט: {0}. זיי בלײַב
 msgid "Copy"
 msgstr "קאָפּירן"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "קאָפּירן לינק"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "קאָפּי דעם לינק און צושטעלן עס אין אַפּן בלאַט פֿון אייער Mochi סערווער צו אינסטאַלירן."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "ניט געלונגען אויסצומעקן די קאָפּיעס"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "האָט נישט געקאָנט לאָדן דעם דאָקומענט. פּרובירט שפּעטער ווידער."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "ניט געלונגען אָפּצוהיטן די קאָנטעס"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "אויסמעקן זײַל"
 msgid "Delete comment"
 msgstr "אויסמעקן קאָמענטאַר"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "אויסמעקן קאָפּיעס"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "אויסמעקן פֿעלד"
@@ -910,11 +899,6 @@ msgstr "אויסמעקן אָפּציע"
 msgid "Delete option {0}"
 msgstr "אויסמעקן אָפּציע {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "אויסמעקן די קאָפּיעס אויף {0}?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "אויסמעקן קאַנאַל"
@@ -930,11 +914,6 @@ msgstr "לעש אויס דיין קאנטע אויפן אלטן סערווער"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "אויסגעמעקט"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} קאָפּיעס אויסגעמעקט"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "אַראָפּלאָדן"
 msgid "Download failed"
 msgstr "אַראָפּלאָדן דורכגעפֿאַלן"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "טאָפּלען"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "ניט געלונגען צוצוגעבן קאָנטע"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "ניט געלונגען צו שאַפֿן אַפּ"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ניט געלונגען צו שאַפֿן לינק"
 
@@ -1402,10 +1383,6 @@ msgstr "פּונקט־דעטאַלן"
 msgid "Just now"
 msgstr "פּונקט אַצינד"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "האַלטן"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "קלאַוויאַטור־קורצוועגן"
@@ -1431,10 +1408,7 @@ msgstr "בלויז אותיות, ציפֿערן, ליידיקע ערטער, בי
 msgid "Light"
 msgstr "ליכטיק"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "לינק"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "לינקס"
@@ -1565,10 +1539,6 @@ msgstr "מער אָפּציעס"
 msgid "Moved"
 msgstr "אַריבערגעפֿירט"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "אַריבערגעפֿירט {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "קומענדיקער חודש"
 msgid "Next year"
 msgstr "קומענדיקער יאָר"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "קיין באַניצערס ניט געפֿונען"
 msgid "No version"
 msgstr "קיין ווערסיע"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "קיין ווערסיעס"
 
@@ -1900,6 +1871,10 @@ msgstr "ביטע פּרוביר ווידער."
 msgid "Please wait a moment and try again."
 msgstr "ביטע וואַרט אַ מאָמענט און פּרוּווט ווידער."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "פּובליקירן אין אַ פֿיד"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "פּאָסטן"
@@ -1951,16 +1926,6 @@ msgstr "אייגנשאַפֿטן"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "עפֿנטלעך"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "פּובליקירן אויף"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "פּובליקירן אויף {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "רעדירעקטירן צו לאָגן."
 msgid "Reduce interest"
 msgstr "פֿאַרמינער אינטערעס"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "פֿאַרבונדן"
@@ -2289,6 +2255,10 @@ msgstr "שיקן ווידער"
 msgid "Send email"
 msgstr "שיק בליצפּאָסט"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "שיקן אין אַ שמועס"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "אײַנשטעלונגען"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "טיילן"
 
@@ -2554,6 +2526,10 @@ msgstr "צו פֿיל בקשות"
 msgid "Top"
 msgstr "בעסטע"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "אויבער־ניוואָ"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "קאַנאַל „{track}“ אויסגעמעקט"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "פֿאַראייניקטע שטאַטן"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "אַרויפֿלאָד פּראָגרעס"
 msgid "Upload version"
 msgstr "אַרויפֿלאָדן ווערסיע"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "לאָדט אַרויף אײַער ערשטן בילד"
 
@@ -2725,7 +2706,7 @@ msgstr "פֿאַריפֿיצירן אי־מייל אַדרעס"
 msgid "Version {0} uploaded"
 msgstr "ווערסיע {0} אַרויפֿגעלאָדן"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "ווערסיע־געשיכטע"
 
@@ -2786,6 +2767,7 @@ msgstr "מיטוואָך"
 msgid "Year"
 msgstr "יאָר"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

@@ -47,11 +47,6 @@ msgstr "(شما)"
 msgid "[not set]"
 msgstr "[تنظیم نشده]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# نسخه} other {# نسخه}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# انتخاب‌شده} other {# انتخاب‌شده
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# تودرتو} other {+# تودرتو}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} در دسترس است"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "به همه اجازه بده {entityLabel} را جستجو کنند"
 msgid "Allow sort by"
 msgstr "اجازهٔ مرتب‌سازی بر اساس"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "همچنین انتشار در"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "خطایی رخ داد"
@@ -424,6 +419,7 @@ msgstr "فایل دودویی نمایش داده نمی‌شود"
 msgid "Block {name}"
 msgstr "مسدود کردن {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "مسدود توسط"
 msgid "Blocked navigation to untrusted link"
 msgstr "هدایت به پیوند نامعتبر مسدود شد"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "بلوک‌ها"
@@ -530,6 +527,10 @@ msgstr "تغییر کرد"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} تغییر کرد"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "کلاس تغییر کرد"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "کپی شد"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "در کلیپ‌بورد کپی شد"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "نسخه‌های منتشرشده در آنجا: {0}. تا وقتی حذفشان نکنید، باقی می‌مانند."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "نسخه‌های منتشرشده در آنجا: {0}. تا وقتی ح�
 msgid "Copy"
 msgstr "کپی"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "کپی پیوند"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "این پیوند را کپی کرده و برای نصب آن در صفحه برنامه‌های سرور Mochi خود بچسبانید."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "حذف نسخه‌ها ممکن نشد"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "بارگذاری این سند ممکن نشد. لطفاً بعداً دوباره تلاش کنید."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "ذخیرهٔ حساب‌ها ممکن نشد"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "حذف ستون"
 msgid "Delete comment"
 msgstr "حذف نظر"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "حذف نسخه‌ها"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "حذف فیلد"
@@ -910,11 +899,6 @@ msgstr "حذف گزینه"
 msgid "Delete option {0}"
 msgstr "حذف گزینهٔ {0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "نسخه‌های روی {0} حذف شوند؟"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "حذف کانال"
@@ -930,11 +914,6 @@ msgstr "حساب کاربری خود را در سرور قدیمی حذف کنی
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "حذف شد"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} نسخه حذف شد"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "دانلود"
 msgid "Download failed"
 msgstr "دانلود ناموفق بود"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "موارد تکراری"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "افزودن حساب ناموفق بود"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "ایجاد اپ ناموفق بود"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ایجاد لینک ناموفق بود"
 
@@ -1402,10 +1383,6 @@ msgstr "جزئیات مورد"
 msgid "Just now"
 msgstr "همین حالا"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "نگه داشتن"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "میانبرهای صفحه‌کلید"
@@ -1431,10 +1408,7 @@ msgstr "فقط حروف، اعداد، فاصله، خط تیره و اسلش"
 msgid "Light"
 msgstr "روشن"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "پیوند"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "لینک‌ها"
@@ -1565,10 +1539,6 @@ msgstr "گزینه‌های بیشتر"
 msgid "Moved"
 msgstr "جابه‌جا شد"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} جابه‌جا شد"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "ماه بعد"
 msgid "Next year"
 msgstr "سال بعد"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "کاربری یافت نشد"
 msgid "No version"
 msgstr "بدون نسخه"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "هیچ نسخه‌ای وجود ندارد"
 
@@ -1900,6 +1871,10 @@ msgstr "لطفاً دوباره تلاش کنید."
 msgid "Please wait a moment and try again."
 msgstr "لطفاً چند لحظه صبر کنید و دوباره امتحان کنید."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "ارسال در یک فید"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "پست‌ها"
@@ -1951,16 +1926,6 @@ msgstr "ویژگی‌ها"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "عمومی"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "انتشار در"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "انتشار در {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "در حال تغییر مسیر به ورود."
 msgid "Reduce interest"
 msgstr "کاهش علاقه"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "مرتبط است"
@@ -2289,6 +2255,10 @@ msgstr "ارسال مجدد"
 msgid "Send email"
 msgstr "ارسال ایمیل"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "ارسال در یک گفت‌وگو"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "تنظیمات"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "اشتراک‌گذاری"
 
@@ -2554,6 +2526,10 @@ msgstr "درخواست‌های بیش از حد"
 msgid "Top"
 msgstr "برترین"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "سطح بالا"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "کانال «{track}» حذف شد"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "ایالات متحده"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "پیشرفت بارگذاری"
 msgid "Upload version"
 msgstr "بارگذاری نسخه"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "اولین بیلد خود را بارگذاری کنید"
 
@@ -2725,7 +2706,7 @@ msgstr "تأیید نشانی ایمیل"
 msgid "Version {0} uploaded"
 msgstr "نسخه {0} بارگذاری شد"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "تاریخچه نسخه‌ها"
 
@@ -2786,6 +2767,7 @@ msgstr "چهارشنبه"
 msgid "Year"
 msgstr "سال"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

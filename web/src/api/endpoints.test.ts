@@ -17,7 +17,6 @@ describe('app endpoints', () => {
     share: [endpoints.apps.share, `${APP}/-/share`],
     uploadVersion: [endpoints.apps.uploadVersion, `${APP}/-/version/create`],
     trackDelete: [endpoints.apps.trackDelete, `${APP}/-/track/delete`],
-    publishForget: [endpoints.apps.publishForget, `${APP}/-/publish/forget`],
   } as const
 
   it.each(Object.entries(builders))('%s keeps an app id as is', (_, entry) => {

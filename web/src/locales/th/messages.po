@@ -47,11 +47,6 @@ msgstr "(คุณ)"
 msgid "[not set]"
 msgstr "[ไม่ได้ตั้ง]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# สำเนา} other {# สำเนา}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {เลือกแล้ว #} other {เลือก�
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, other {+# ที่ซ้อนอยู่}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} พร้อมใช้งาน"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "อนุญาตให้ทุกคนค้นหา{entityLabel}"
 msgid "Allow sort by"
 msgstr "อนุญาตให้เรียงตาม"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "เผยแพร่เพิ่มเติมไปยัง"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "เกิดข้อผิดพลาด"
@@ -424,6 +419,7 @@ msgstr "ไม่แสดงไฟล์ไบนารี"
 msgid "Block {name}"
 msgstr "บล็อก {name}"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "ถูกบล็อกโดย"
 msgid "Blocked navigation to untrusted link"
 msgstr "บล็อกการนำทางไปยังลิงก์ที่ไม่น่าเชื่อถือ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "บล็อก"
@@ -530,6 +527,10 @@ msgstr "เปลี่ยนแล้ว"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "เปลี่ยน {field}"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "เปลี่ยนคลาสแล้ว"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "คัดลอกแล้ว"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "คัดลอกไปยังคลิปบอร์ดแล้ว"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "สำเนาที่เผยแพร่ที่นั่น: {0} สำเนาเหล่านั้นจะยังคงอยู่จนกว่าคุณจะลบ"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "สำเนาที่เผยแพร่ที่นั่น: {0} 
 msgid "Copy"
 msgstr "คัดลอก"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "คัดลอกลิงก์"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "คัดลอกลิงก์นี้และวางในหน้าแอปของเซิร์ฟเวอร์ Mochi ของคุณเพื่อติดตั้ง"
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "ไม่สามารถลบสำเนาได้"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "ไม่สามารถโหลดเอกสารนี้ได้ โปรดลองอีกครั้งในภายหลัง"
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "ไม่สามารถบันทึกบัญชีได้"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "ลบคอลัมน์"
 msgid "Delete comment"
 msgstr "ลบความคิดเห็น"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "ลบสำเนา"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "ลบฟิลด์"
@@ -910,11 +899,6 @@ msgstr "ลบตัวเลือก"
 msgid "Delete option {0}"
 msgstr "ลบตัวเลือก{0}"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "ลบสำเนาบน {0} หรือไม่"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "ลบช่องทาง"
@@ -930,11 +914,6 @@ msgstr "ลบบัญชีของคุณบนเซิร์ฟเวอ
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "ลบแล้ว"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "ลบ {0} สำเนาแล้ว"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "ดาวน์โหลด"
 msgid "Download failed"
 msgstr "ดาวน์โหลดไม่สำเร็จ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "ทำซ้ำ"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "ไม่สามารถเพิ่มบัญชีได้"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "ไม่สามารถสร้างแอปได้"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "ไม่สามารถสร้างลิงก์ได้"
 
@@ -1402,10 +1383,6 @@ msgstr "รายละเอียดรายการ"
 msgid "Just now"
 msgstr "เมื่อสักครู่"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "เก็บไว้"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "ทางลัดแป้นพิมพ์"
@@ -1431,10 +1408,7 @@ msgstr "ใช้ได้เฉพาะตัวอักษร ตัวเ�
 msgid "Light"
 msgstr "สว่าง"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "ลิงก์"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "ลิงก์"
@@ -1565,10 +1539,6 @@ msgstr "ตัวเลือกเพิ่มเติม"
 msgid "Moved"
 msgstr "ย้ายแล้ว"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "ย้าย {field}"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "เดือนถัดไป"
 msgid "Next year"
 msgstr "ปีถัดไป"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "ไม่พบผู้ใช้"
 msgid "No version"
 msgstr "ไม่มีเวอร์ชัน"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "ไม่มีเวอร์ชัน"
 
@@ -1900,6 +1871,10 @@ msgstr "โปรดลองอีกครั้ง"
 msgid "Please wait a moment and try again."
 msgstr "โปรดรอสักครู่แล้วลองอีกครั้ง"
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "โพสต์ไปยังฟีด"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "โพสต์"
@@ -1951,16 +1926,6 @@ msgstr "คุณสมบัติ"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "สาธารณะ"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "เผยแพร่ไปยัง"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "เผยแพร่ไปยัง {0}"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "กำลังเปลี่ยนเส้นทางไปยัง
 msgid "Reduce interest"
 msgstr "ลดความสนใจ"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "เกี่ยวข้อง"
@@ -2289,6 +2255,10 @@ msgstr "ส่งอีกครั้ง"
 msgid "Send email"
 msgstr "ส่งอีเมล"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "ส่งในแชต"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "การตั้งค่า"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "แชร์"
 
@@ -2554,6 +2526,10 @@ msgstr "คำขอมากเกินไป"
 msgid "Top"
 msgstr "คะแนนสูงสุด"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "ระดับบนสุด"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "ลบช่องทาง \"{track}\" แล้ว"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "สหรัฐอเมริกา"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "ความคืบหน้าการอัปโหลด"
 msgid "Upload version"
 msgstr "อัปโหลดเวอร์ชัน"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "อัปโหลดบิลด์แรกของคุณ"
 
@@ -2725,7 +2706,7 @@ msgstr "ยืนยันที่อยู่อีเมล"
 msgid "Version {0} uploaded"
 msgstr "อัปโหลดเวอร์ชัน {0} แล้ว"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "ประวัติเวอร์ชัน"
 
@@ -2786,6 +2767,7 @@ msgstr "วันพุธ"
 msgid "Year"
 msgstr "ปี"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

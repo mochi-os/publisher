@@ -47,11 +47,6 @@ msgstr "(tu)"
 msgid "[not set]"
 msgstr "[neyî sazkirin]"
 
-#. placeholder {0}: data.copies[account.id]
-#: src/features/apps/publishing.tsx
-msgid "{0, plural, one {# copy} other {# copies}}"
-msgstr "{0, plural, one {# kopî} other {# kopî}}"
-
 #. placeholder {0}: files.length
 #: ../../../lib/web/src/components/diff-viewer.tsx
 msgid "{0, plural, one {# file changed} other {# files changed}}"
@@ -75,6 +70,10 @@ msgstr "{0, plural, one {# hilbijartî} other {# hilbijartî}}"
 #: ../../../lib/web/src/components/entity/entity-board-card.tsx
 msgid "{0, plural, one {+# nested} other {+# nested}}"
 msgstr "{0, plural, one {+# di nav de} other {+# di nav de}}"
+
+#: src/lib/release-share.ts
+msgid "{app} {version} is available"
+msgstr "{app} {version} berdest e"
 
 #: ../../../lib/web/src/lib/locale-format.ts
 msgid "{count, plural, one {#d} other {#d}}"
@@ -264,10 +263,6 @@ msgstr "Destûrê bide her kesî ku li {entityLabel} bigere"
 msgid "Allow sort by"
 msgstr "Destûrê bide rêzkirinê li gor"
 
-#: src/features/apps/publishing.tsx
-msgid "Also post to"
-msgstr "Herwiha biweşîne li"
-
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
 msgstr "Çewtiyek çêbû"
@@ -424,6 +419,7 @@ msgstr "Pelê binar nayê nîşandan"
 msgid "Block {name}"
 msgstr "{name} asteng bike"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocked by"
@@ -434,6 +430,7 @@ msgstr "Hat astengkirin ji aliyê"
 msgid "Blocked navigation to untrusted link"
 msgstr "Gihîştin bo girêdaneke nebawer hat astengkirin"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Blok"
@@ -530,6 +527,10 @@ msgstr "Hate guhertin"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed {field}"
 msgstr "{field} hate guhertin"
+
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Changed class"
+msgstr "Pol hate guhertin"
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -715,14 +716,10 @@ msgid "Copied"
 msgstr "Hat kopîkirin"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 msgid "Copied to clipboard"
 msgstr "Hat kopîkirin li clipboard"
-
-#. placeholder {0}: kept.count
-#: src/features/apps/publishing.tsx
-msgid "Copies published there: {0}. They stay unless you delete them."
-msgstr "Kopiyên li wir hatine weşandin: {0}. Heta tu wan jê nebî, ew dimînin."
 
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -735,21 +732,17 @@ msgstr "Kopiyên li wir hatine weşandin: {0}. Heta tu wan jê nebî, ew dimîni
 msgid "Copy"
 msgstr "Kopî bike"
 
+#: src/lib/share-labels.ts
+msgid "Copy link"
+msgstr "Girêdanê kopî bike"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
 msgstr "Vê girêdanê kopî bike û ji bo sazkirinê li ser rûpela Sepanên servera xwe ya Mochi pêl bibe."
 
-#: src/features/apps/publishing.tsx
-msgid "Could not delete the copies"
-msgstr "Kopî nehatin jêbirin"
-
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
 msgstr "Ev belge nikarîbû were barkirin. Ji kerema xwe re paşê dîsa biceribîne."
-
-#: src/features/apps/publishing.tsx
-msgid "Could not save the accounts"
-msgstr "Hesab nehatin tomarkirin"
 
 #: ../../../lib/web/src/components/layout/notification-menu.tsx
 msgid "Couldn't load notifications"
@@ -882,10 +875,6 @@ msgstr "Stûnê jê bibe"
 msgid "Delete comment"
 msgstr "Şîroveyê jê bibe"
 
-#: src/features/apps/publishing.tsx
-msgid "Delete copies"
-msgstr "Kopiyan jê bibe"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Delete field"
 msgstr "Qadê jê bibe"
@@ -910,11 +899,6 @@ msgstr "Vebijêrkê jê bibe"
 msgid "Delete option {0}"
 msgstr "Vebijêrka {0} jê bibe"
 
-#. placeholder {0}: kept.account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Delete the copies on {0}?"
-msgstr "Kopiyên li ser {0} jê bibî?"
-
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Delete track"
 msgstr "Kanalê jê bibe"
@@ -930,11 +914,6 @@ msgstr "Hesabê xwe li ser serverê kevn jêbirin"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted"
 msgstr "Hate jêbirin"
-
-#. placeholder {0}: answer.deleted
-#: src/features/apps/publishing.tsx
-msgid "Deleted {0} copies"
-msgstr "{0} kopî hatin jêbirin"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Deleted {field}"
@@ -1022,6 +1001,7 @@ msgstr "Daxe"
 msgid "Download failed"
 msgstr "Daxistin têk çû"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Duplicates"
 msgstr "Dubare"
@@ -1125,6 +1105,7 @@ msgid "Failed to add account"
 msgstr "Zêdekirina hesabê neserkeftî bû"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/ui/copy-button.tsx
 #: ../../../lib/web/src/lib/toast-utils.ts
 msgid "Failed to copy"
@@ -1135,7 +1116,7 @@ msgid "Failed to create app"
 msgstr "Çêkirina sepanê neserkeftî bû"
 
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
-#: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Çêkirina lînkê neserkeftî bû"
 
@@ -1402,10 +1383,6 @@ msgstr "Hûrgiliyên xalê"
 msgid "Just now"
 msgstr "Nuha"
 
-#: src/features/apps/publishing.tsx
-msgid "Keep"
-msgstr "Bihêle"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Keyboard shortcuts"
 msgstr "Kurtek klavyeyê"
@@ -1431,10 +1408,7 @@ msgstr "Tenê tîp, hejmar, valahî, kêşan û xêzikên paldayî"
 msgid "Light"
 msgstr "Ronî"
 
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "Link"
-msgstr "Girêdan"
-
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Girêdan"
@@ -1565,10 +1539,6 @@ msgstr "Vebijarkên zêdetir"
 msgid "Moved"
 msgstr "Hate guhastin"
 
-#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-msgid "Moved {field}"
-msgstr "{field} hate guhastin"
-
 #. placeholder {0}: dayName(dragging.day)
 #. placeholder {0}: dayName(opening(current, format.zonedDay))
 #: ../../../lib/web/src/components/calendar/month-grid.tsx
@@ -1629,6 +1599,7 @@ msgstr "Meha bê"
 msgid "Next year"
 msgstr "Sala bê"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "No"
@@ -1716,7 +1687,7 @@ msgstr "Tu bikarhêner nehatin dîtin"
 msgid "No version"
 msgstr "Tu guherto tune"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "No versions"
 msgstr "Tu guherto tune"
 
@@ -1900,6 +1871,10 @@ msgstr "Ji kerema xwe dîsa biceribîne."
 msgid "Please wait a moment and try again."
 msgstr "Ji kerema xwe kêliyekê bisekine û dîsa biceribîne."
 
+#: src/lib/share-labels.ts
+msgid "Post to a feed"
+msgstr "Li feedekê biweşîne"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "Posts"
 msgstr "Poste"
@@ -1951,16 +1926,6 @@ msgstr "Taybetmendî"
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Public"
 msgstr "Giştî"
-
-#: src/features/apps/publishing.tsx
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Publish to"
-msgstr "Cihên weşandinê"
-
-#. placeholder {0}: account.identifier
-#: src/features/apps/publishing.tsx
-msgid "Publish to {0}"
-msgstr "Li {0} biweşîne"
 
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
@@ -2014,6 +1979,7 @@ msgstr "Beralîkirin ber bi têketinê ve."
 msgid "Reduce interest"
 msgstr "Balkêşî kêm bike"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Relates"
 msgstr "Pêwendîdar e"
@@ -2289,6 +2255,10 @@ msgstr "Dîsa bişîne"
 msgid "Send email"
 msgstr "E-nameyê bişîne"
 
+#: src/lib/share-labels.ts
+msgid "Send in a chat"
+msgstr "Di chatekê de bişîne"
+
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Send message"
@@ -2328,6 +2298,8 @@ msgstr "Mîheng"
 
 #: ../../../lib/web/src/components/comment-share-button.tsx
 #: ../../../lib/web/src/components/comment-share-button.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
+#: src/features/apps/versions.tsx
 msgid "Share"
 msgstr "Parve bike"
 
@@ -2554,6 +2526,10 @@ msgstr "Daxwazên pir zêde"
 msgid "Top"
 msgstr "Çêtirîn"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+msgid "Top level"
+msgstr "Asta jor"
+
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Track \"{track}\" deleted"
 msgstr "Kanala \"{track}\" hat jêbirin"
@@ -2635,6 +2611,11 @@ msgid "United States"
 msgstr "Dewletên Yekbûyî"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
@@ -2685,7 +2666,7 @@ msgstr "Pêşketina barkirinê"
 msgid "Upload version"
 msgstr "Versiyonê bar bike"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Upload your first build"
 msgstr "Builda xwe ya yekem bar bike"
 
@@ -2725,7 +2706,7 @@ msgstr "Navnîşana e-nameyê verifîke bike"
 msgid "Version {0} uploaded"
 msgstr "Guhertoya {0} hat barkirin"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/versions.tsx
 msgid "Version history"
 msgstr "Dîroka guhertoyan"
 
@@ -2786,6 +2767,7 @@ msgstr "Çarşem"
 msgid "Year"
 msgstr "Sal"
 
+#: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Yes"

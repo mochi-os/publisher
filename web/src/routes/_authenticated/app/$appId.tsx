@@ -60,13 +60,9 @@ import {
   useSetDefaultTrackMutation,
   useSetDistributionMutation,
 } from '@/hooks/useApps'
-import {
-  PublishSwitches,
-  PublishingSection,
-  usePublishOffered,
-} from '@/features/apps/publishing'
+import { VersionHistory } from '@/features/apps/versions'
 
-type TabId = 'details' | 'versions' | 'tracks' | 'publish'
+type TabId = 'details' | 'versions' | 'tracks'
 
 type AppSearch = {
   tab?: TabId
@@ -77,29 +73,12 @@ export const Route = createFileRoute('/_authenticated/app/$appId')({
     tab:
       search.tab === 'details' ||
       search.tab === 'versions' ||
-      search.tab === 'tracks' ||
-      search.tab === 'publish'
+      search.tab === 'tracks'
         ? search.tab
         : undefined,
   }),
   component: AppPage,
 })
-
-// The app's tabs, with Publish to last where the app has somewhere to
-// announce, and the tab the address opens: a link to Publish to holds it
-// while that is asked, and opens the details once it is not so.
-export function appTabs(
-  tab: TabId | undefined,
-  publishable: boolean | undefined
-): { tabs: TabId[]; active: TabId } {
-  const active =
-    tab === 'publish' && publishable === false ? 'details' : (tab ?? 'details')
-  const tabs: TabId[] =
-    publishable || active === 'publish'
-      ? ['details', 'versions', 'tracks', 'publish']
-      : ['details', 'versions', 'tracks']
-  return { tabs, active }
-}
 
 function AppPage() {
   const { t } = useLingui()
@@ -128,15 +107,11 @@ function AppPage() {
   }
   const navigateApp = Route.useNavigate()
   const { tab } = Route.useSearch()
-  // The share page has no tabs, so only the management page asks.
-  const managed = !!data?.app && !data.share
-  const shown = appTabs(tab, usePublishOffered(appId, managed))
-  const activeTab = shown.active
+  const activeTab = tab ?? 'details'
   const tabLabels: Record<TabId, string> = {
     details: t`Details`,
     versions: t`Versions`,
     tracks: t`Tracks`,
-    publish: t`Publish to`,
   }
 
   const setActiveTab = (newTab: TabId) => {
@@ -241,7 +216,7 @@ function AppPage() {
       <Main className='space-y-6 pt-2'>
         <div className='flex items-center justify-between border-b'>
           <div className='flex gap-1'>
-            {shown.tabs.map((tab) => (
+            {(['details', 'versions', 'tracks'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
@@ -344,39 +319,8 @@ function AppPage() {
             </div>
           )}
 
-          {activeTab === 'publish' && <PublishingSection appId={appId} />}
-
           {activeTab === 'versions' && (
-            <Section title={t`Version history`}>
-              {versions.length === 0 ? (
-                <div className='py-8'>
-                  <EmptyState
-                    icon={Package}
-                    title={t`No versions`}
-                    description={t`Upload your first build`}
-                  />
-                </div>
-              ) : (
-                <div className='divide-y overflow-hidden rounded-lg border'>
-                  {sortVersionsDesc(versions).map((version) => (
-                    <div
-                      key={version.version}
-                      className='hover:bg-surface-2 flex items-center justify-between px-4 py-3 transition-colors'
-                    >
-                      <div className='flex items-center gap-3'>
-                        <Package className='text-muted-foreground size-4' />
-                        <span className='font-mono text-sm font-semibold'>
-                          {version.version}
-                        </span>
-                      </div>
-                      <span className='text-muted-foreground bg-surface-2 rounded px-2 py-0.5 font-mono text-xs'>
-                        {version.file}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </Section>
+            <VersionHistory app={app} versions={versions} />
           )}
 
           {activeTab === 'tracks' && (
@@ -758,11 +702,6 @@ function UploadVersionDialog({
   // The app's default track is what an upload updates unless the owner picks
   // otherwise; a fixed name here re-created a track the owner had removed.
   const [selectedTracks, setSelectedTracks] = useState<string[]>([defaultTrack])
-  // The accounts on other networks this release goes to, once the uploader
-  // has changed them from the app's list.
-  const [publishing, setPublishing] = useState<string[] | null>(null)
-  // Only a version on the default track is a release, announced at all.
-  const releasing = selectedTracks.includes(defaultTrack)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const uploadMutation = useUploadVersionMutation()
   const { progress, upload } = useUploadProgress()
@@ -792,14 +731,12 @@ function UploadVersionDialog({
           force,
           tracks: selectedTracks,
           onProgress,
-          accounts: releasing && publishing ? publishing : undefined,
         })
       )
       toast.success(t`Version ${data.version} uploaded`)
       setFile(null)
       setInstallOption('yes')
       setSelectedTracks([defaultTrack])
-      setPublishing(null)
       if (fileInputRef.current) {
         fileInputRef.current.value = ''
       }
@@ -877,13 +814,6 @@ function UploadVersionDialog({
                   ))}
                 </div>
               </div>
-            )}
-            {releasing && (
-              <PublishSwitches
-                appId={appId}
-                chosen={publishing}
-                onChange={setPublishing}
-              />
             )}
           </div>
           <UploadProgress progress={progress} className='pt-2' />
