@@ -738,7 +738,7 @@ msgstr ""
 
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Copy this link and paste it in your Mochi server's Apps page to install."
-msgstr "Kopiere diesen Link und füge ihn zur Installation in die Apps-Seite deines Mochi-Servers ein."
+msgstr ""
 
 #: ../../../lib/web/src/features/document/document-page.tsx
 msgid "Could not load this document. Please try again later."
