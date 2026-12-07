@@ -48,6 +48,7 @@ import {
   Globe,
   Lock,
 } from 'lucide-react'
+import { appQuery } from '@/lib/queries'
 import { sortVersionsDesc } from '@/lib/version'
 import {
   useAppQuery,
@@ -75,6 +76,11 @@ export const Route = createFileRoute('/_authenticated/app/$appId')({
         ? search.tab
         : undefined,
   }),
+  // The app, asked for beside the route's code rather than once the page has
+  // mounted. Not awaited: the page's query joins it.
+  loader: ({ context, params }) => {
+    void context.queryClient.prefetchQuery(appQuery(params.appId))
+  },
   component: AppPage,
 })
 

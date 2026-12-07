@@ -5,26 +5,11 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import type { TransferProgress } from '@mochi/web'
 import appsApi from '@/api/apps'
-import type { App } from '@/api/types/apps'
+import { appKeys, appQuery, appsQuery } from '@/lib/queries'
 
-const appKeys = {
-  all: () => ['apps'] as const,
-  list: () => ['apps', 'list'] as const,
-  detail: (id: string) => ['apps', 'detail', id] as const,
-}
+export const useAppsQuery = () => useQuery(appsQuery())
 
-export const useAppsQuery = () =>
-  useQuery<App[], Error>({
-    queryKey: appKeys.list(),
-    queryFn: () => appsApi.list(),
-  })
-
-export const useAppQuery = (id: string) =>
-  useQuery({
-    queryKey: appKeys.detail(id),
-    queryFn: () => appsApi.get(id),
-    enabled: !!id,
-  })
+export const useAppQuery = (id: string) => useQuery(appQuery(id))
 
 export const useCreateAppMutation = () => {
   const queryClient = useQueryClient()
