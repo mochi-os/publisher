@@ -12,6 +12,7 @@ import {
   I18nProvider,
   startRoutePrefetch,
   RouteError,
+  ThemeProvider,
   type Catalogs,
 } from '@mochi/web'
 import { routeTree } from './routeTree.gen'
@@ -206,7 +207,9 @@ if (!rootElement.innerHTML) {
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <I18nProvider catalogs={catalogs}>
-          <RouterProvider router={router} />
+          <ThemeProvider>
+            <RouterProvider router={router} />
+          </ThemeProvider>
         </I18nProvider>
       </QueryClientProvider>
     </StrictMode>

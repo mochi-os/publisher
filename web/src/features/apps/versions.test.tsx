@@ -26,7 +26,7 @@ vi.mock('@mochi/web', async (original) => ({
   },
 }))
 
-const APP = '1sfEACmTnQhBVgquGhaCs8Jw4SXKF9XY2apnUwJ63duq2QSxh5'
+const APP = '1TestEntityAbcdefghijkmnopqrstuvwxyz23456789ABCDEF'
 
 const app: App = {
   id: APP,

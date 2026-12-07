@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest'
 import endpoints from './endpoints'
 
-const APP = '1sfEACmTnQhBVgquGhaCs8Jw4SXKF9XY2apnUwJ63duq2QSxh5'
+const APP = '1TestEntityAbcdefghijkmnopqrstuvwxyz23456789ABCDEF'
 const REFUSED = ['../delete', 'a/b', '.', '..', '']
 
 describe('app endpoints', () => {
