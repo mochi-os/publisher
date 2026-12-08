@@ -9,6 +9,7 @@
 	"label": "app.name",
 	"paths": ["publisher"],
 	"services": ["publisher"],
+	"require": {"version": {"minimum": "2.0.26"}},
 
 	"classes": ["app"],
 	"shared": ["app"],
