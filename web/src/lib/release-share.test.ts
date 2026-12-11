@@ -6,7 +6,7 @@ import { i18n } from '@lingui/core'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { releaseShare, releaseWords } from './release-share'
 
-const APP = '1sfEACmTnQhBVgquGhaCs8Jw4SXKF9XY2apnUwJ63duq2QSxh5'
+const APP = '1TestEntityAbcdefghijkmnopqrstuvwxyz23456789ABCDEF'
 
 describe('A release as a share of it', () => {
   beforeEach(() => {

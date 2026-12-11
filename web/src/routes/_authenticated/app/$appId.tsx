@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // This file is part of Mochi, licensed under the GNU AGPL v3 with the
 // Mochi Application Interface Exception - see license.txt and license-exception.md.
-import { useState, useRef } from 'react'
+import { useState } from 'react'
 import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { Trans, useLingui } from '@lingui/react/macro'
 import {
@@ -38,8 +38,6 @@ import {
   ListSkeleton,
   ApiError,
   textUnchanged,
-  UploadProgress,
-  useUploadProgress,
 } from '@mochi/web'
 import {
   Upload,
@@ -50,16 +48,17 @@ import {
   Globe,
   Lock,
 } from 'lucide-react'
+import { appQuery } from '@/lib/queries'
 import { sortVersionsDesc } from '@/lib/version'
 import {
   useAppQuery,
-  useUploadVersionMutation,
   useCreateTrackMutation,
   useSetTrackMutation,
   useDeleteTrackMutation,
   useSetDefaultTrackMutation,
   useSetDistributionMutation,
 } from '@/hooks/useApps'
+import { UploadVersionDialog } from '@/features/apps/upload'
 import { VersionHistory } from '@/features/apps/versions'
 
 type TabId = 'details' | 'versions' | 'tracks'
@@ -77,6 +76,11 @@ export const Route = createFileRoute('/_authenticated/app/$appId')({
         ? search.tab
         : undefined,
   }),
+  // The app, asked for beside the route's code rather than once the page has
+  // mounted. Not awaited: the page's query joins it.
+  loader: ({ context, params }) => {
+    void context.queryClient.prefetchQuery(appQuery(params.appId))
+  },
   component: AppPage,
 })
 
@@ -679,162 +683,3 @@ function TracksTab({
   )
 }
 
-function UploadVersionDialog({
-  open,
-  onOpenChange,
-  appId,
-  showInstallOption,
-  availableTracks,
-  defaultTrack,
-}: {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  appId: string
-  showInstallOption: boolean
-  availableTracks: string[]
-  defaultTrack: string
-}) {
-  const { t } = useLingui()
-  const [file, setFile] = useState<File | null>(null)
-  const [installOption, setInstallOption] = useState<
-    'yes' | 'yes-force' | 'no'
-  >('yes')
-  // The app's default track is what an upload updates unless the owner picks
-  // otherwise; a fixed name here re-created a track the owner had removed.
-  const [selectedTracks, setSelectedTracks] = useState<string[]>([defaultTrack])
-  const fileInputRef = useRef<HTMLInputElement>(null)
-  const uploadMutation = useUploadVersionMutation()
-  const { progress, upload } = useUploadProgress()
-
-  const toggleTrack = (track: string) => {
-    setSelectedTracks((prev) =>
-      prev.includes(track) ? prev.filter((t) => t !== track) : [...prev, track]
-    )
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!file) {
-      toast.error(t`Please select a file`)
-      return
-    }
-
-    const install = installOption !== 'no'
-    const force = installOption === 'yes-force'
-
-    try {
-      const data = await upload((onProgress) =>
-        uploadMutation.mutateAsync({
-          appId,
-          file,
-          install,
-          force,
-          tracks: selectedTracks,
-          onProgress,
-        })
-      )
-      toast.success(t`Version ${data.version} uploaded`)
-      setFile(null)
-      setInstallOption('yes')
-      setSelectedTracks([defaultTrack])
-      if (fileInputRef.current) {
-        fileInputRef.current.value = ''
-      }
-      onOpenChange(false)
-    } catch (error) {
-      toast.error(getErrorMessage(error, t`Failed to upload version`))
-    }
-  }
-
-  return (
-    <ResponsiveDialog open={open} onOpenChange={onOpenChange}>
-      <ResponsiveDialogContent>
-        <ResponsiveDialogHeader>
-          <ResponsiveDialogTitle>
-            <Trans>Upload new version</Trans>
-          </ResponsiveDialogTitle>
-          <ResponsiveDialogDescription className='sr-only'>
-            <Trans>Upload new version</Trans>
-          </ResponsiveDialogDescription>
-        </ResponsiveDialogHeader>
-        <form onSubmit={handleSubmit}>
-          <div className='space-y-4 py-4'>
-            <div className='space-y-2'>
-              <Label htmlFor='file'>
-                <Trans>Build file</Trans>
-              </Label>
-              <Input
-                ref={fileInputRef}
-                id='file'
-                type='file'
-                accept='.zip'
-                onChange={(e) => setFile(e.target.files?.[0] || null)}
-              />
-            </div>
-            {showInstallOption && (
-              <div className='space-y-2'>
-                <Label htmlFor='install'>
-                  <Trans>Install locally</Trans>
-                </Label>
-                <select
-                  id='install'
-                  value={installOption}
-                  onChange={(e) =>
-                    setInstallOption(
-                      e.target.value as 'yes' | 'yes-force' | 'no'
-                    )
-                  }
-                  className='border-input bg-background flex h-10 w-full rounded-md border px-3 py-2 text-sm'
-                >
-                  <option value='yes'>{t`Yes`}</option>
-                  <option value='yes-force'>{t`Yes, force`}</option>
-                  <option value='no'>{t`No`}</option>
-                </select>
-              </div>
-            )}
-            {availableTracks.length > 0 && (
-              <div className='space-y-2'>
-                <Label>
-                  <Trans>Update tracks</Trans>
-                </Label>
-                <div className='grid grid-cols-2 gap-2'>
-                  {availableTracks.map((track) => (
-                    <label
-                      key={track}
-                      className='hover:bg-hover active:bg-interactive-active flex cursor-pointer items-center gap-2 rounded-md border p-2 transition-colors'
-                    >
-                      <input
-                        type='checkbox'
-                        checked={selectedTracks.includes(track)}
-                        onChange={() => toggleTrack(track)}
-                        className='accent-primary h-4 w-4 rounded border-gray-300'
-                      />
-                      <span className='text-sm'>{track}</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-          <UploadProgress progress={progress} className='pt-2' />
-          <ResponsiveDialogFooter>
-            <Button
-              type='button'
-              variant='outline'
-              onClick={() => onOpenChange(false)}
-            >
-              <Trans>Cancel</Trans>
-            </Button>
-            <Button
-              type='submit'
-              loading={uploadMutation.isPending}
-              icon={<Upload className='size-4' />}
-            >
-              <Trans>Upload version</Trans>
-            </Button>
-          </ResponsiveDialogFooter>
-        </form>
-      </ResponsiveDialogContent>
-    </ResponsiveDialog>
-  )
-}

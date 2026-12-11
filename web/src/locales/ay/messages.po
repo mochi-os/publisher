@@ -43,6 +43,7 @@ msgstr "(juma)"
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-board-container.tsx
+#: ../../../lib/web/src/components/entity/entity-board-container.tsx
 #: ../../../lib/web/src/components/entity/entity-tree-view.tsx
 msgid "[not set]"
 msgstr "[jan uskuta]"
@@ -57,7 +58,7 @@ msgstr "{0, plural, one {# archivo mayjt'ayata} other {# archivonaka mayjt'ayata
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# resultado} other {# resultadonaka}}"
 
-#. placeholder {0}: displayInfo.count
+#. placeholder {0}: displayInfo.rest
 #. placeholder {0}: selectedIds.length
 #. placeholder {0}: unknownIds.length
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -95,10 +96,6 @@ msgstr "{count, plural, one {#sem} other {#sem}}"
 #: ../../../lib/web/src/components/calendar/tooltip.ts
 msgid "{day}, {from} to {to}"
 msgstr "{day}, {from} {to} kama"
-
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "{entityLabel} name"
-msgstr "{entityLabel} suti"
 
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
 #: ../../../lib/web/src/components/calendar/time-grid.tsx
@@ -255,13 +252,14 @@ msgstr "Taqpach comentarionaka"
 msgid "All day"
 msgstr "Taqi uru"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Allow anyone to search for {entityLabel}"
-msgstr "Khitirus {entityLabel} thaqhaña iyawsaña"
-
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Allow sort by"
 msgstr "Akhamat siqichañ iyawsaña"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Amber"
+msgstr "Ámbar"
 
 #: ../../../lib/web/src/lib/api-response-interceptors.ts
 msgid "An error occurred"
@@ -414,10 +412,18 @@ msgstr "Banner machaqachata"
 msgid "Binary file not shown"
 msgstr "Archivo binario janiw uñacht'ayatakiti"
 
-#: ../../../lib/web/src/components/member-list.tsx
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Black"
+msgstr "Ch'iyara"
+
 #: ../../../lib/web/src/components/member-list.tsx
 msgid "Block {name}"
 msgstr "{name} jark'ama"
+
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Block member"
+msgstr "Integrante jark'ama"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -434,6 +440,11 @@ msgstr "Jan iyawsat enlacer mantañ jark'ata"
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Blocks"
 msgstr "Jark'i"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Blue"
+msgstr "Larama"
 
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "Board"
@@ -452,7 +463,7 @@ msgstr "Thiya sami"
 msgid "Browser notifications"
 msgstr "Navegador yatiyäwinaka"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Build file"
 msgstr "Build archivo"
 
@@ -482,7 +493,7 @@ msgstr "Cámara jan utjkiti"
 #: ../../../lib/web/src/features/accounts/account-add.tsx
 #: ../../../lib/web/src/features/accounts/account-verify.tsx
 #: src/features/apps/index.tsx
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Cancel"
 msgstr "Jaytaña"
@@ -519,6 +530,10 @@ msgstr "Kasta machaqachata"
 #: ../../../lib/web/src/components/notification-category-button.tsx
 msgid "Change notification category"
 msgstr "Yatiyäw kasta mayjt'ayaña"
+
+#: src/features/apps/upload.tsx
+msgid "Change the app's paths"
+msgstr "App ukan thakhinakap mayjt'ayaña"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Changed"
@@ -562,9 +577,15 @@ msgstr "Mä ura ajlliña"
 msgid "Choose language"
 msgstr "Aru ajllxaña"
 
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+msgid "Class"
+msgstr "Clase"
+
 #: ../../../lib/web/src/components/banner-section.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
+#: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
 #: ../../../lib/web/src/components/travelling-picker.tsx
@@ -572,10 +593,6 @@ msgstr "Aru ajllxaña"
 #: ../../../lib/web/src/components/travelling-picker.tsx
 msgid "Clear"
 msgstr "Q'umachaña"
-
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Clear all"
-msgstr "Taqpach q'umachaña"
 
 #: ../../../lib/web/src/components/search-input.tsx
 msgid "Clear search"
@@ -592,13 +609,9 @@ msgstr "Jist'antaña"
 
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
 #: ../../../lib/web/src/components/layout/app-sidebar.tsx
+#: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Close navigation"
 msgstr "Navegación jist'antaña"
-
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Close panel"
-msgstr "Panel jist'antaña"
 
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Close panel / cancel"
@@ -691,10 +704,6 @@ msgstr "Janiw contenido jikxataskiti."
 msgid "Content not modified"
 msgstr "Contenido jan mayjt'ata"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Contextual information and details."
-msgstr "Contexto yatiyäwinaka ukat detallenaka."
-
 #: ../../../lib/web/src/components/responsive-confirm-dialog.tsx
 msgid "Continue"
 msgstr "Sarantaña"
@@ -768,10 +777,6 @@ msgstr "Uka cuentampi jan chiqañchasiñjamäkiti. Mayampi yant'añamawa."
 msgid "Create"
 msgstr "Luraña"
 
-#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
-msgid "Create {entityLabel}"
-msgstr "{entityLabel} luraña"
-
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
 #: src/features/apps/index.tsx
@@ -807,14 +812,15 @@ msgstr "Lurata"
 msgid "Created {field}"
 msgstr "{field} lurata"
 
-#: ../../../lib/web/src/components/map-view.tsx
-msgid "Current location"
-msgstr "Jichha chiqa"
-
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 #: ../../../lib/web/src/components/colour-picker.tsx
 msgid "Custom"
 msgstr "Personalizado"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Cyan"
+msgstr "Cian"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Dark"
@@ -932,10 +938,6 @@ msgstr "Qhanañchawi"
 msgid "Details"
 msgstr "Detallenaka"
 
-#: ../../../lib/web/src/components/layout/right-panel.tsx
-msgid "Details Panel"
-msgstr "Detalle Panel"
-
 #: ../../../lib/web/src/components/language-picker.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
 #: ../../../lib/web/src/components/timezone-select.tsx
@@ -1000,6 +1002,10 @@ msgstr "Apaqaña"
 #: ../../../lib/web/src/components/ui/image-lightbox.tsx
 msgid "Download failed"
 msgstr "Apaqañax pantjatawa"
+
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+msgid "Duplicated by"
+msgstr "Paypachatawa"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
@@ -1115,7 +1121,12 @@ msgstr "Janiw copiañ atkiti"
 msgid "Failed to create app"
 msgstr "Janiw app lurañ atkiti"
 
+#: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+msgid "Failed to create item"
+msgstr "Janiw item lurañ atkiti"
+
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/share-menu.tsx
 #: ../../../lib/web/src/components/share-menu.tsx
 msgid "Failed to create link"
 msgstr "Janiw enlace lurañ atkiti"
@@ -1238,7 +1249,7 @@ msgstr "Janiw uñch'ukiña machaqachañ atkiti"
 msgid "Failed to upload attachment"
 msgstr "Janiw adjunto apkatañ atkiti"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Failed to upload version"
 msgstr "Janiw versión apkatañ atkiti"
 
@@ -1290,6 +1301,11 @@ msgstr "Temata"
 msgid "Go back"
 msgstr "Kutt'aña"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Green"
+msgstr "Ch'uxña"
+
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Group"
 msgstr "Tama"
@@ -1302,6 +1318,10 @@ msgstr "Akham tamachaña"
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Group: {0}"
 msgstr "Tama: {0}"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgid "Hex code"
+msgstr "Hex código"
 
 #: ../../../lib/web/src/components/audit-timeline.tsx
 msgid "History"
@@ -1319,6 +1339,8 @@ msgid "Hot"
 msgstr "Junt'u"
 
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-tree-view.tsx
+#: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
 msgid "ID"
 msgstr "ID"
 
@@ -1355,7 +1377,7 @@ msgstr "{name} nayrïri qillqa avatar"
 msgid "Install app"
 msgstr "Aplicación instalaña"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Install locally"
 msgstr "Akana instalaña"
 
@@ -1400,6 +1422,10 @@ msgstr "Wakicht'awi"
 msgid "Leave empty"
 msgstr "Ch'usak jaytaña"
 
+#: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
+msgid "Letters, numbers, hyphens, and underscores only"
+msgstr "Qillqanaka, jakhunaka, guionanaka, subrayanaka sapa"
+
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Letters, numbers, spaces, hyphens, and slashes only"
 msgstr "Qillqanaka, jakhunaka, ch'usanaka, jisk'a chimpunaka ukat k'umu chimpunakakiwa"
@@ -1409,6 +1435,8 @@ msgid "Light"
 msgstr "Qhana"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
+#: ../../../lib/web/src/components/entity/entity-object-links.tsx
 #: ../../../lib/web/src/components/entity/entity-object-links.tsx
 msgid "Links"
 msgstr "Enlacenaka"
@@ -1496,6 +1524,7 @@ msgid "Members"
 msgstr "Integrantenaka"
 
 #: ../../../lib/web/src/components/layout/mochi-menu.tsx
+#: ../../../lib/web/src/components/layout/mochi-menu.tsx
 msgid "Menu"
 msgstr "Menú"
 
@@ -1531,9 +1560,19 @@ msgstr "Lunes"
 msgid "Month"
 msgstr "Phaxsi"
 
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "More actions"
+msgstr "Juk'amp lurawinaka"
+
 #: ../../../lib/web/src/components/options-menu.tsx
 msgid "More options"
 msgstr "Juk'ampi ajlliñanaka"
+
+#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/tree-row.tsx
+msgid "Move to"
+msgstr "Ukar apaña"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 msgid "Moved"
@@ -1551,6 +1590,7 @@ msgstr "{0} uksaru unuqtayaskiwa"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-option-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-view-sheet.tsx
+#: ../../../lib/web/src/components/ui/create-entity-dialog.tsx
 #: src/features/apps/index.tsx
 msgid "Name"
 msgstr "Suti"
@@ -1601,7 +1641,7 @@ msgstr "Arkiri mara"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "No"
 msgstr "Janiwa"
 
@@ -1659,10 +1699,6 @@ msgstr "Chiqanak jan jikxatasiti"
 msgid "No results found"
 msgstr "Janiw resultadonakax jikxatasiti"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "No results found."
-msgstr "Jan resultadonak jikxatasiti."
-
 #: ../../../lib/web/src/components/timezone-select.tsx
 msgid "No time zone found."
 msgstr "Ura zona jan jikxatasiti."
@@ -1699,6 +1735,7 @@ msgstr "Jan vistanaka"
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
+#: ../../../lib/web/src/components/entity/entity-field-editor.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
 #: ../../../lib/web/src/components/entity/entity-object-detail-panel.tsx
@@ -1756,10 +1793,6 @@ msgctxt "item number"
 msgid "Number"
 msgstr "Jakhu"
 
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "On"
-msgstr "Activata"
-
 #: ../../../lib/web/src/features/errors/not-found-error.tsx
 msgid "Oops! Page Not Found!"
 msgstr "¡Oops! ¡Laphi jan jikxatasiti!"
@@ -1772,7 +1805,6 @@ msgstr "Lurawinaka jist'araña"
 msgid "Open menu"
 msgstr "Menú jist'arma"
 
-#: ../../../lib/web/src/components/layout/top-bar.tsx
 #: ../../../lib/web/src/components/layout/top-bar.tsx
 msgid "Open navigation"
 msgstr "Navegación jist'arma"
@@ -1807,6 +1839,11 @@ msgstr "Opción suti"
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
 msgid "Options"
 msgstr "Opcionanaka"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Orange"
+msgstr "Naranja"
 
 #: ../../../lib/web/src/features/access/access-dialog.tsx
 msgid "Other"
@@ -1848,6 +1885,11 @@ msgstr "Patrón (regex)"
 msgid "People"
 msgstr "Jaqinaka"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Pink"
+msgstr "Rosa"
+
 #: ../../../lib/web/src/components/comment-composer.tsx
 #: ../../../lib/web/src/features/errors/general-error.tsx
 #: ../../../lib/web/src/features/errors/route-error.tsx
@@ -1859,7 +1901,7 @@ msgstr "Internet conexionam uñakipam ukat wasitat yant'am."
 msgid "Please enter an app name"
 msgstr "Mä app suti qillqam"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Please select a file"
 msgstr "Mä archivo ajllima"
 
@@ -1912,6 +1954,10 @@ msgstr "Imantata"
 #: ../../../lib/web/src/components/ui/upload-progress.tsx
 msgid "Processing…"
 msgstr "Luraskiwa…"
+
+#: ../../../lib/web/src/components/ai-prompts-editor.tsx
+msgid "Prompt reset to default"
+msgstr "Prompt nayrïrir kutt'ayatawa"
 
 #: ../../../lib/web/src/components/ai-prompts-editor.tsx
 msgid "Prompt saved"
@@ -1970,6 +2016,11 @@ msgstr "Grabacionax pantjawayi. Wasitat yant'am."
 msgid "Recording produced no audio"
 msgstr "Grabacionan janiw ist'awix utjkiti"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Red"
+msgstr "Wila"
+
 #: ../../../lib/web/src/components/layout/authenticated-layout.tsx
 msgid "Redirecting to login."
 msgstr "Mantañar apayaskiwa."
@@ -2011,19 +2062,13 @@ msgstr "Amtayiri"
 
 #: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/attachment-composer.tsx
+#: ../../../lib/web/src/components/attachment-composer.tsx
 #: ../../../lib/web/src/components/entity/add-field-dialog.tsx
 #: ../../../lib/web/src/features/access/access-list.tsx
 msgid "Remove"
 msgstr "Aparma"
 
-#. placeholder {0}: filter.label
-#: ../../../lib/web/src/components/filter-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
-msgid "Remove {0} filter"
-msgstr "{0} filtro aparma"
-
 #: ../../../lib/web/src/components/entity/entity-create-object-dialog.tsx
-#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
@@ -2058,6 +2103,10 @@ msgstr "Item aparma"
 msgid "Remove link"
 msgstr "Enlace apaqaña"
 
+#: ../../../lib/web/src/components/member-list.tsx
+msgid "Remove member"
+msgstr "Integrante aparma"
+
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 #: ../../../lib/web/src/components/entity/entity-board-column.tsx
 msgid "Rename"
@@ -2078,10 +2127,11 @@ msgstr "Kutiptiwa"
 
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply"
 msgstr "Jaysaña"
 
-#. placeholder {0}: comment.name || comment.author
+#. placeholder {0}: comment.name
 #: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 msgid "Reply to {0}"
 msgstr "{0} ukar jaysaña"
@@ -2142,12 +2192,9 @@ msgid "RSS access revoked"
 msgstr "RSS mantañax apaqatawa"
 
 #: ../../../lib/web/src/components/options-menu.tsx
+#: ../../../lib/web/src/components/options-menu.tsx
 msgid "RSS feed"
 msgstr "RSS feed"
-
-#: ../../../lib/web/src/components/options-menu.tsx
-msgid "RSS URL copied to clipboard"
-msgstr "RSS URL clipboard ukar copiata"
 
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Saturday"
@@ -2166,12 +2213,10 @@ msgstr "Imaña"
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 #: ../../../lib/web/src/components/header-search.tsx
 #: ../../../lib/web/src/components/inline-entity-search.tsx
 #: ../../../lib/web/src/components/person-picker.tsx
 #: ../../../lib/web/src/components/search-entity-page.tsx
-#: ../../../lib/web/src/components/search.tsx
 msgid "Search"
 msgstr "Thaqhama"
 
@@ -2345,6 +2390,11 @@ msgstr "Mistuyasa..."
 msgid "Single line of text only"
 msgstr "Mä líneaki qillqaña"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Slate"
+msgstr "Ch'ixi"
+
 #: ../../../lib/web/src/lib/preference-utils.ts
 #: ../../../lib/web/src/lib/preference-utils.ts
 msgid "Small"
@@ -2423,6 +2473,11 @@ msgstr "Chimpux 50 qillqanaka jan ukax juk'ampi jisk'äñapawa"
 #: ../../../lib/web/src/components/post-tags.tsx
 msgid "Tags"
 msgstr "Chimpunaka"
+
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Teal"
+msgstr "Ch'uxña larama"
 
 #: ../../../lib/web/src/components/calendar/status.ts
 msgctxt "event status"
@@ -2503,13 +2558,6 @@ msgstr "Kawkiru"
 msgid "Toggle section"
 msgstr "T'aqa jist'araña/jist'antaña"
 
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-#: ../../../lib/web/src/components/ui/sidebar.tsx
-msgid "Toggle sidebar"
-msgstr "Thiya panel jist'araña/jist'antaña"
-
 #: ../../../lib/web/src/components/entity/keyboard-shortcuts-help.tsx
 msgid "Toggle view options"
 msgstr "Vista opcionanak jist'araña/jist'antaña"
@@ -2572,10 +2620,6 @@ msgstr "Martes"
 msgid "Type"
 msgstr "Kasta"
 
-#: ../../../lib/web/src/components/command-menu.tsx
-msgid "Type a command or search"
-msgstr "Mä comando qillqam jan ukax thaqham"
-
 #: ../../../lib/web/src/components/game/game-chat-input.tsx
 msgid "Type a message"
 msgstr "Mä mensaje qillqam"
@@ -2615,9 +2659,10 @@ msgstr "Estados Unidos"
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
-#: ../../../lib/web/src/components/entity/entity-board-card.tsx
+#: ../../../lib/web/src/components/entity/entity-comment-thread.tsx
 #: ../../../lib/web/src/components/entity/entity-field-dialog.tsx
-#: ../../../lib/web/src/components/tree-row.tsx
+#: ../../../lib/web/src/components/entity/entity-queries.ts
+#: ../../../lib/web/src/components/member-list.tsx
 #: ../../../lib/web/src/components/tree-row.tsx
 #: ../../../lib/web/src/components/tree-table-header.tsx
 #: ../../../lib/web/src/features/accounts/types.ts
@@ -2633,7 +2678,7 @@ msgstr "Suscripción apaqaña"
 msgid "Untitled"
 msgstr "Jan sutini"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Update tracks"
 msgstr "Canalanaka machaqachaña"
 
@@ -2652,8 +2697,8 @@ msgstr "{field} machaqachata"
 msgid "Upload"
 msgstr "Apkataña"
 
-#: src/routes/_authenticated/app/$appId.tsx
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
+#: src/features/apps/upload.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 msgid "Upload new version"
 msgstr "Machaq versión apkataña"
@@ -2662,7 +2707,7 @@ msgstr "Machaq versión apkataña"
 msgid "Upload progress"
 msgstr "Apkatäwi sarantawi"
 
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Upload version"
 msgstr "Versión apkataña"
 
@@ -2702,7 +2747,7 @@ msgid "Verify email address"
 msgstr "Email dirección chiqanchaña"
 
 #. placeholder {0}: data.version
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Version {0} uploaded"
 msgstr "Versión {0} apkatata"
 
@@ -2736,6 +2781,11 @@ msgstr "Item detallenak uñjaña ukat askichaña"
 msgid "View controls"
 msgstr "Vista controlanaka"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "Violet"
+msgstr "Violeta"
+
 #: ../../../lib/web/src/lib/shell-errors.ts
 msgid "Voice recording is not supported in this browser"
 msgstr "Aka navegadoran janiw aru grabañax utjkiti"
@@ -2746,7 +2796,6 @@ msgid "Watch"
 msgstr "Uñch'ukiña"
 
 #: ../../../lib/web/src/components/entity/entity-view-options-bar.tsx
-#: ../../../lib/web/src/components/filter-bar.tsx
 msgid "Watched"
 msgstr "Uñch'ukita"
 
@@ -2763,19 +2812,20 @@ msgstr "<0>{0}</0> ukar mä chiqanchañ código apayapxsma. Email direccionam ch
 msgid "Wednesday"
 msgstr "Miércoles"
 
+#: ../../../lib/web/src/components/colour-picker.tsx
+msgctxt "colour"
+msgid "White"
+msgstr "Janq'u"
+
 #: ../../../lib/web/src/components/calendar/date-header.tsx
 msgid "Year"
 msgstr "Mara"
 
 #: ../../../lib/web/src/components/entity/entity-activity-list.tsx
 #: src/features/apps/index.tsx
-#: src/routes/_authenticated/app/$appId.tsx
+#: src/features/apps/upload.tsx
 msgid "Yes"
 msgstr "Jisa"
-
-#: src/routes/_authenticated/app/$appId.tsx
-msgid "Yes, force"
-msgstr "Jisa, ch'amañchaña"
 
 #: ../../../lib/web/src/features/errors/general-error.tsx
 msgid "You do not have access to this section."

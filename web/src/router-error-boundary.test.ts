@@ -20,4 +20,17 @@ describe('app router', () => {
     )
     expect(source).toMatch(/defaultErrorComponent:\s*RouteError/)
   })
+
+  // ThemeProvider applies the light or dark class, follows the system when
+  // the user chose it, and takes a theme change the shell sends; without it
+  // the top bar and the toasts kept the library's inert default (#1030).
+  it('renders the pages inside the theme provider', async () => {
+    const source = await readFile(
+      path.resolve(process.cwd(), 'src/main.tsx'),
+      'utf8'
+    )
+    expect(source).toMatch(
+      /<ThemeProvider>\s*<RouterProvider router=\{router\} \/>\s*<\/ThemeProvider>/
+    )
+  })
 })

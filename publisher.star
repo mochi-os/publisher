@@ -134,9 +134,6 @@ def database_create():
 	mochi.db.execute("create index versions_file on versions( file )")
 	mochi.db.execute("create table tracks ( app references apps( id ), track text not null, version text not null, updated integer not null default 0, primary key ( app, track ) )")
 
-# Resolve the "app" input for a write action or set an error and return None: id
-# format (400 - mochi.entity.get raises on an ill-formed id), ownership (403),
-# existence (404).
 # Whether an archive is one mochi.app.package.get can read. That API answers
 # every failure with a Starlark error rather than a falsy value, and an error
 # aborts the action, so `if not info:` after it can never run and an unreadable
@@ -169,6 +166,9 @@ def sweep_uploads(keep):
 		if age != None and age > UPLOAD_GRACE:
 			mochi.file.delete(file)
 
+# Resolve the "app" input for a write action or set an error and return None: id
+# format (400 - mochi.entity.get raises on an ill-formed id), ownership (403),
+# existence (404).
 def require_owned_app(a):
 	id = a.input("app")
 	if not id or not mochi.text.valid(id, "entity"):
@@ -232,6 +232,12 @@ def action_share(a):
 		# asked for rather than trusting the id it reports back.
 		if type(app) != "dict" or app.get("id") != id:
 			a.error.label(502, "errors.app_not_found")
+			return
+		# On the app's own server this ask is in-process, and
+		# event_information lets an in-process caller read a restricted app:
+		# it says so, and the page refuses it as the local branch does.
+		if app.get("distribution") == "restricted":
+			a.error.label(404, "errors.app_not_found")
 			return
 		remote_tracks = s.read()
 		if type(remote_tracks) in ["list", "tuple"]:
@@ -414,7 +420,10 @@ def action_version_create(a):
 				old_paths = old_info.get("paths") or []
 				if new_paths != old_paths:
 					mochi.file.delete(file)
-					a.error.label(400, "errors.paths_mismatch", expected=str(old_paths), got=str(new_paths))
+					# 409, which this action answers for nothing else: the
+					# upload dialog offers the change of paths on it, sent again
+					# as force=yes.
+					a.error.label(409, "errors.paths_mismatch", expected=str(old_paths), got=str(new_paths))
 					return
 
 	# No `if not version:` guard: install raises on every failure path, and the
@@ -593,20 +602,22 @@ def event_information(e):
 	# because the stream target is the publisher entity, not the app.
 	app_id = e.content("app") or e.header("to")
 	if type(app_id) != "string" or not app_id or len(app_id) > 51:
-		return e.write({"status": "400", "message": "App ID required"})
+		return e.write({"status": "400", "message": "App ID required"})  # i18n-ok: P2P answer to an installing server, logged not shown
 	a = mochi.db.row("select * from apps where id=?", app_id)
 	if not a:
-		return e.write({"status": "404", "message": "App not found"})
+		return e.write({"status": "404", "message": "App not found"})  # i18n-ok: P2P answer to an installing server, logged not shown
 	# See event_get: an in-process caller - this host's own apps app looking an
 	# app up or installing it by link - may read a restricted app's metadata,
 	# as it may already read its versions and fetch its package; remote peers
 	# are still refused.
 	if a.get("distribution") == "restricted" and not e.header("local"):
-		return e.write({"status": "403", "message": "This app is private"})
+		return e.write({"status": "403", "message": "This app is private"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	# Payload-first: both frames exist before the status goes out, so a failure
 	# here never follows a 200 (check-stream-answer.py).
-	information = {"id": a["id"], "name": a["name"], "privacy": a["privacy"], "default_track": a["default_track"]}
+	# distribution tells an in-process caller - the only one a restricted app
+	# reaches - what it may show: this host's share page refuses one.
+	information = {"id": a["id"], "name": a["name"], "privacy": a["privacy"], "default_track": a["default_track"], "distribution": a["distribution"]}
 	tracks = mochi.db.rows("select track, version from tracks where app=?", a["id"])
 	e.write({"status": "200"})
 	e.write(information)
@@ -618,26 +629,26 @@ def event_information(e):
 def event_get(e):
 	app_id = e.content("app") or e.header("to")
 	if type(app_id) != "string" or not app_id or len(app_id) > 51:
-		return e.write({"status": "400", "message": "App ID required"})
+		return e.write({"status": "400", "message": "App ID required"})  # i18n-ok: P2P answer to an installing server, logged not shown
 	a = mochi.db.row("select * from apps where id=?", app_id)
 	if not a:
-		return e.write({"status": "404", "message": "App not found"})
+		return e.write({"status": "404", "message": "App not found"})  # i18n-ok: P2P answer to an installing server, logged not shown
 	# e.header("local") is true only for an in-process self-loop stream, so the
 	# local app-update path can fetch a restricted app while remote peers are
 	# refused.
 	if a.get("distribution") == "restricted" and not e.header("local"):
-		return e.write({"status": "403", "message": "This app is private"})
+		return e.write({"status": "403", "message": "This app is private"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	version = e.content("version")
 	if type(version) != "string" or not version or len(version) > 50:
-		return e.write({"status": "400", "message": "Invalid version"})
+		return e.write({"status": "400", "message": "Invalid version"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	v = mochi.db.row("select * from versions where app=? and version=?", a["id"], version)
 	if not v:
-		return e.write({"status": "404", "message": "App version not found"})
+		return e.write({"status": "404", "message": "App version not found"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	if not mochi.file.exists(v["file"]):
-		return e.write({"status": "404", "message": "App version file not found"})
+		return e.write({"status": "404", "message": "App version file not found"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	# A requester resuming an interrupted download names the size of its
 	# surviving partial as offset, an integer. It is honoured only when the
@@ -669,26 +680,26 @@ def event_get(e):
 def event_version(e):
 	app_id = e.content("app") or e.header("to")
 	if type(app_id) != "string" or not app_id or len(app_id) > 51:
-		return e.write({"status": "400", "message": "App ID required"})
+		return e.write({"status": "400", "message": "App ID required"})  # i18n-ok: P2P answer to an installing server, logged not shown
 	a = mochi.db.row("select * from apps where id=?", app_id)
 	if not a:
-		return e.write({"status": "404", "message": "App not found"})
+		return e.write({"status": "404", "message": "App not found"})  # i18n-ok: P2P answer to an installing server, logged not shown
 	# See event_get: in-process callers (a host's own app-update loopback) may
 	# read a restricted app's track versions from the local publisher; remote
 	# peers are still refused.
 	if a.get("distribution") == "restricted" and not e.header("local"):
-		return e.write({"status": "403", "message": "This app is private"})
+		return e.write({"status": "403", "message": "This app is private"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	# Use default track if none specified
 	track = e.content("track", "")
 	if not track:
 		track = a["default_track"]
 	if type(track) != "string" or len(track) > 50:
-		return e.write({"status": "400", "message": "Invalid track"})
+		return e.write({"status": "400", "message": "Invalid track"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	t = mochi.db.row("select version from tracks where app=? and track=?", a["id"], track)
 	if not t:
-		return e.write({"status": "404", "message": "App track not found"})
+		return e.write({"status": "404", "message": "App track not found"})  # i18n-ok: P2P answer to an installing server, logged not shown
 
 	# Get all tracks for 0.3+ clients
 	# TODO(0.3-cleanup): Remove version/track fields when all servers are 0.3
