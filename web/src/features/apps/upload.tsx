@@ -55,6 +55,21 @@ export function UploadVersionDialog({
   // The app's default track is what an upload updates unless the owner picks
   // otherwise; a fixed name here re-created a track the owner had removed.
   const [selectedTracks, setSelectedTracks] = useState<string[]>([defaultTrack])
+  // The dialog stays mounted for the page's life, so each opening starts again
+  // from the app's tracks as they are now: a choice kept from an earlier
+  // opening named a default since changed, or a track since deleted, which
+  // has no checkbox to untick.
+  const [shown, setShown] = useState(open)
+  if (open !== shown) {
+    setShown(open)
+    if (open) {
+      setFile(null)
+      setInstallOption('yes')
+      setPathsChanged(false)
+      setForce(false)
+      setSelectedTracks([defaultTrack])
+    }
+  }
   const fileInputRef = useRef<HTMLInputElement>(null)
   const uploadMutation = useUploadVersionMutation()
   const { progress, upload } = useUploadProgress()
@@ -81,7 +96,10 @@ export function UploadVersionDialog({
           file,
           install,
           force,
-          tracks: selectedTracks,
+          // Only tracks the app has: the server refuses any other.
+          tracks: selectedTracks.filter((track) =>
+            availableTracks.includes(track)
+          ),
           onProgress,
         })
       )

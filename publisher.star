@@ -335,9 +335,12 @@ def action_version_create(a):
 	# Tracks to update, defaulting to the app's default track when none are
 	# specified. Validated up front, before the package is installed and the
 	# archive stored: the upload path must not mint track names that
-	# action_track_create would reject.
+	# action_track_create would reject. Nor may it mint a track at all, which is
+	# action_track_create's: a name the app has no track for is refused, save
+	# its default track, which the first upload makes.
 	tracks = []
 	tracks_input = a.input("tracks")
+	default = app.get("default_track", "Production")
 	if tracks_input:
 		for track in tracks_input.split(","):
 			track = track.strip()
@@ -346,9 +349,12 @@ def action_version_create(a):
 			if not track_valid(track):
 				a.error.label(400, "errors.invalid_track_name")
 				return
+			if track != default and not mochi.db.exists("select 1 from tracks where app=? and track=?", id, track):
+				a.error.label(400, "errors.track_not_found")
+				return
 			tracks.append(track)
-	else:
-		tracks = [app.get("default_track", "Production")]
+	if not tracks:
+		tracks = [default]
 
 	# "Install locally" also makes the version this server's default, and core's
 	# api_app_version_set refuses everyone but an administrator, whereas
