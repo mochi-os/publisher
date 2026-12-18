@@ -2160,6 +2160,10 @@ msgstr "ရှုံးကြောင်းပြော"
 msgid "Resign game?"
 msgstr "ဂိမ်း ရှုံးကြောင်းပြောမလား?"
 
+#: ../../../lib/web/src/components/ui/sidebar.tsx
+msgid "Resize sidebar"
+msgstr "ဘေးဘားအရွယ်အစား ပြောင်းရန်"
+
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 #: src/routes/_authenticated/app/$appId.tsx

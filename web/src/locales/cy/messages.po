@@ -2160,6 +2160,10 @@ msgstr "Ymddiswyddo"
 msgid "Resign game?"
 msgstr "Ymddiswyddo o'r gêm?"
 
+#: ../../../lib/web/src/components/ui/sidebar.tsx
+msgid "Resize sidebar"
+msgstr "Newid maint y bar ochr"
+
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 #: src/routes/_authenticated/app/$appId.tsx

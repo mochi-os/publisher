@@ -2160,6 +2160,10 @@ msgstr "Eñeme'ẽ"
 msgid "Resign game?"
 msgstr "¿Eñeme'ẽta?"
 
+#: ../../../lib/web/src/components/ui/sidebar.tsx
+msgid "Resize sidebar"
+msgstr "Emoambue yke panel tuichakue"
+
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 #: src/routes/_authenticated/app/$appId.tsx

@@ -2160,6 +2160,10 @@ msgstr "ਅਸਤੀਫ਼ਾ ਦਿਓ"
 msgid "Resign game?"
 msgstr "ਗੇਮ ਤੋਂ ਅਸਤੀਫ਼ਾ ਦੇਈਏ?"
 
+#: ../../../lib/web/src/components/ui/sidebar.tsx
+msgid "Resize sidebar"
+msgstr "ਸਾਈਡਬਾਰ ਦਾ ਆਕਾਰ ਬਦਲੋ"
+
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 #: src/routes/_authenticated/app/$appId.tsx

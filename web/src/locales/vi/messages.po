@@ -2160,6 +2160,10 @@ msgstr "Đầu hàng"
 msgid "Resign game?"
 msgstr "Đầu hàng trận đấu?"
 
+#: ../../../lib/web/src/components/ui/sidebar.tsx
+msgid "Resize sidebar"
+msgstr "Đổi kích thước thanh bên"
+
 #: src/features/apps/index.tsx
 #: src/routes/_authenticated/app/$appId.tsx
 #: src/routes/_authenticated/app/$appId.tsx
