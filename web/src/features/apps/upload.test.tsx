@@ -60,7 +60,24 @@ async function send() {
   return state.upload.mock.calls[asked][0] as {
     install: boolean
     force: boolean
+    tracks: string[]
   }
+}
+
+// The dialog as the app page draws it, which keeps it mounted while closed.
+function dialog(open: boolean, tracks: string[], standard: string) {
+  return (
+    <I18nProvider i18n={i18n}>
+      <UploadVersionDialog
+        open={open}
+        onOpenChange={() => undefined}
+        appId='1TestAppAbcdEfghJkmnPqrsTuvwXyz23456789abcdefghijk'
+        showInstallOption={false}
+        availableTracks={tracks}
+        defaultTrack={standard}
+      />
+    </I18nProvider>
+  )
 }
 
 beforeEach(() => {
@@ -123,5 +140,27 @@ describe('Changing the paths', () => {
     await send()
     await new Promise((resolve) => setTimeout(resolve, 20))
     expect(screen.queryByLabelText("Change the app's paths")).toBeNull()
+  })
+})
+
+// The dialog is mounted for the page's life, and the tracks it chose
+// when the page first drew were sent on every later upload: after the owner
+// made another track the default and deleted the old one, the next upload
+// re-created the deleted track and left the new default where it was.
+describe('Tracks', () => {
+  it('start again from the current default each time the dialog opens', async () => {
+    const view = render(dialog(true, ['Production', 'Beta'], 'Production'))
+    expect((await send()).tracks).toEqual(['Production'])
+    view.rerender(dialog(false, ['Production', 'Beta'], 'Production'))
+    view.rerender(dialog(false, ['Beta'], 'Beta'))
+    view.rerender(dialog(true, ['Beta'], 'Beta'))
+    expect((await send()).tracks).toEqual(['Beta'])
+  })
+
+  it('leave out a chosen track the app no longer has', async () => {
+    const view = render(dialog(true, ['Production', 'Beta'], 'Production'))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Beta' }))
+    view.rerender(dialog(true, ['Production'], 'Production'))
+    expect((await send()).tracks).toEqual(['Production'])
   })
 })
