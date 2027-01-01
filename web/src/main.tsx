@@ -13,6 +13,7 @@ import {
   startRoutePrefetch,
   RouteError,
   ThemeProvider,
+  FirstLoad,
   type Catalogs,
 } from '@mochi/web'
 import { routeTree } from './routeTree.gen'
@@ -187,6 +188,7 @@ const router = createRouter({
   routeTree,
   context: { queryClient },
   basepath: getRouterBasepath(),
+  InnerWrap: FirstLoad,
   defaultPreload: false,
   defaultErrorComponent: RouteError,
 })
